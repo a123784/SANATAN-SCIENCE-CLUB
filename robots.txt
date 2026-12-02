@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sanatanscienceclub.com
+Sitemap: https://a123784.github.io/SANATAN-SCIENCE-CLUB/
