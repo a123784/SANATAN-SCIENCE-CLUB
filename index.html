@@ -448,5 +448,483 @@
       <div id="routineChecklist" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:16px 0;"></div>
       <button class="btn-maroon" style="max-width:220px;" onclick="window.print()">🖨️ Print / Save Routine</button>
     </div>
+  </div>Yoga & Mind">Yoga & Mind</option>
+        <option value="Social & Nature">Social & Nature</option>
+        <option value="Saved">★ Saved Bookmarks</option>
+      </select>
+    </div>
+    <div class="grid" id="practicesGrid"></div>
+
+    <div class="feature-banners">
+      <div class="f-card f1" onclick="showTab('practices')">
+        <h3>🔬 Science Behind It</h3>
+        <p>Evidence-based neurological & biological insights into daily traditions.</p>
+      </div>
+      <div class="f-card f2" onclick="showTab('ayurveda')">
+        <h3>🌿 Key Benefits & Ayurveda</h3>
+        <p>Holistic immunity, circadian rhythm balance & seasonal Ritucharya.</p>
+      </div>
+      <div class="f-card f3" onclick="showTab('quiz')">
+        <h3>🏆 Test Your Knowledge!</h3>
+        <p>Take the interactive quiz and earn your printable club certificate.</p>
+      </div>
+      <div class="f-card f4" onclick="showTab('member')">
+        <h3>🙏 Join the Sanatan Movement</h3>
+        <p>Generate your official Sanatan Science Club membership card.</p>
+      </div>
+    </div>
   </div>
+
+  <div id="sec-quiz" class="section">
+    <div class="panel">
+      <h2>Sanatan Science Knowledge Quiz</h2>
+      <div id="quizArea"></div>
+    </div>
+  </div>
+
+  <div id="sec-routine" class="section">
+    <div class="panel">
+      <h2>📅 Dinacharya: Daily Routine Planner</h2>
+      <p>Select practices to build your personal daily routine and print/save it.</p>
+      <div id="routineChecklist" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:16px 0;"></div>
+      <button class="btn-maroon" style="max-width:220px;" onclick="window.print()">🖨️ Print / Save Routine</button>
+    </div>
+  </div>
+
+  <div id="sec-kids" class="section">
+    <div class="panel">
+      <h2>🪔 Indian Festivals Science & Kids Corner</h2>
+      <div class="grid" id="festivalsGrid" style="margin-top:16px;"></div>
+    </div>
+    <div class="panel">
+      <h2>🌟 Junior Explorer Quiz (For Kids)</h2>
+      <div id="juniorQuizArea"></div>
+    </div>
+  </div>
+
+  <div id="sec-ayurveda" class="section">
+    <div class="panel">
+      <h2>🥗 Ritucharya: Ayurvedic Seasonal Diet Guide</h2>
+      <div class="grid" id="rituGrid" style="margin-top:14px;"></div>
+    </div>
+    <div class="panel">
+      <h2>🔭 Ancient Indian Scientists & Rishis</h2>
+      <div class="grid" id="rishisGrid" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div id="sec-yoga" class="section">
+    <div class="panel" style="text-align:center;">
+      <h2>🧘 Interactive Pranayama Breathing Timer (4-4-4-4 Box Breathing)</h2>
+      <p>Follow the expanding and contracting circle to calm your vagus nerve and lower cortisol.</p>
+      <div class="breath-circle" id="breathCircle">Ready</div>
+      <button class="btn-maroon" style="max-width:200px;" onclick="toggleBreathing()" id="breathBtn">Start Breathing</button>
+    </div>
+  </div>
+
+  <div id="sec-member" class="section">
+    <div class="panel">
+      <h2>🪪 Join the Sanatan Movement - Membership Card</h2>
+      <input type="text" id="memberNameInput" placeholder="Enter your full name..." style="padding:10px; width:100%; max-width:340px; border:1px solid #ccc; border-radius:6px;">
+      <button class="btn-maroon" style="max-width:200px; margin-top:10px;" onclick="generateMemberCard()">Generate Card</button>
+      <div id="memberCardDisplay"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="detailModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal()">×</button>
+    <div id="modalIcon" style="font-size:3rem;"></div>
+    <h2 id="modalTitle" style="color:var(--maroon); margin:6px 0;"></h2>
+    <p id="modalCat" style="color:var(--saffron); font-weight:bold; font-size:0.85rem;"></p>
+    <p id="modalDesc" style="margin-top:12px;"></p>
+    <div style="background:#fff3e0; padding:12px; border-radius:8px; margin-top:12px; border-left:4px solid var(--saffron);">
+      <strong>🔬 Scientific Benefit:</strong>
+      <p id="modalScience" style="margin-top:4px;"></p>
+    </div>
+    <div class="action-row">
+      <button style="background:#2e7d32; color:#fff;" onclick="speakCurrent()">🔊 Listen Audio</button>
+      <button style="background:#c62828; color:#fff;" onclick="window.speechSynthesis.cancel()">⏹ Stop</button>
+      <button style="background:#1565c0; color:#fff;" onclick="openVideoSearch()">▶️ Watch Video Explanation</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>वसुधैव कुटुम्बकम् | Vasudhaiva Kutumbakam — The World Is One Family</strong></p>
+  <p style="font-size:0.85rem; margin-top:6px;">© 2026 Sanatan Science Club | Preserving Heritage Through Scientific Understanding</p>
+</footer>
+
+<script>
+const LANGUAGES = [
+  { code: 'en', tts: 'en-IN', name: 'English', title: 'Sanatan Science Club', hero: 'Ancient Indian Wisdom Meets Modern Science', sub: 'Explore the scientific benefits of 30 Sanatan traditions in 10 languages.', know: 'Know More' },
+  { code: 'hi', tts: 'hi-IN', name: 'हिन्दी', title: 'सनातन साइंस क्लब', hero: 'प्राचीन भारतीय ज्ञान और आधुनिक विज्ञान का संगम', sub: '10 भारतीय भाषाओं में 30 सनातन परंपराओं के वैज्ञानिक लाभ जानें।', know: 'और जानें' },
+  { code: 'sa', tts: 'hi-IN', name: 'संस्कृतम्', title: 'सनातन विज्ञान संघः', hero: 'प्राचीन भारतीय ज्ञानम् आधुनिक विज्ञानं च', sub: 'दशसु भाषासु त्रिंशत् सनातन परम्पराणां वैज्ञानिकं लाभं पश्यतु।', know: 'अधिकं जानन्तु' },
+  { code: 'mr', tts: 'mr-IN', name: 'मराठी', title: 'सनातन सायन्स क्लब', hero: 'प्राचीन भारतीय ज्ञान आणि आधुनिक विज्ञान', sub: '१० भारतीय भाषांमध्ये ३० सनातन परंपरांचे वैज्ञानिक फायदे जाणून घ्या.', know: 'अधिक जाणून घ्या' },
+  { code: 'gu', tts: 'gu-IN', name: 'ગુજરાતી', title: 'સનાતન સાયન્સ ક્લબ', hero: 'પ્રાચીન ભારતીય જ્ઞાન અને આધુનિક વિજ્ઞાન', sub: '૧૦ ભાષાઓમાં ૩૦ સનાતન પરંપરાઓના વૈજ્ઞાનિક ફાયદા જાણો.', know: 'વધુ જાણો' },
+  { code: 'bn', tts: 'bn-IN', name: 'বাংলা', title: 'সনাতন সায়েন্স ক্লাব', hero: 'প্রাচীন ভারতীয় জ্ঞান ও আধুনিক বিজ্ঞান', sub: '১০টি ভাষায় ৩০টি সনাতন ঐতিহ্যের বৈজ্ঞানিক উপকারিতা জানুন।', know: 'আরও জানুন' },
+  { code: 'ta', tts: 'ta-IN', name: 'தமிழ்', title: 'சனாதன அறிவியல் மன்றம்', hero: 'பண்டைய இந்திய அறிவும் நவீன அறிவியலும்', sub: '10 மொழிகளில் 30 சனாதன மரபுகளின் அறிவியல் நன்மைகளை அறியுங்கள்.', know: 'மேலும் அறிய' },
+  { code: 'te', tts: 'te-IN', name: 'తెలుగు', title: 'సనాతన సైన్స్ క్లబ్', hero: 'ప్రాచీన భారతీయ జ్ఞానం మరియు ఆధునిక విజ్ఞానం', sub: '10 భాషలలో 30 సనాతన సంప్రదాయాల శాస్త్రీయ ప్రయోజనాలను తెలుసుకోండి.', know: 'మరింత తెలుసుకోండి' },
+  { code: 'kn', tts: 'kn-IN', name: 'ಕನ್ನಡ', title: 'ಸನಾತನ ಸೈನ್ಸ್ ಕ್ಲಬ್', hero: 'ಪ್ರಾಚೀನ ಭಾರತೀಯ ಜ್ಞಾನ ಮತ್ತು ಆಧುನಿಕ ವಿಜ್ಞಾನ', sub: '10 ಭಾಷೆಗಳಲ್ಲಿ 30 ಸನಾತನ ಸಂಪ್ರದಾಯಗಳ ವೈಜ್ಞಾನಿಕ ಪ್ರಯೋಜನಗಳನ್ನು ತಿಳಿಯಿರಿ.', know: 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' },
+  { code: 'ml', tts: 'ml-IN', name: 'മലയാളം', title: 'സനാതന സയൻസ് ക്ലബ്ബ്', hero: 'പുരാതന ഭാരതീയ അറിവും ആധುನിക ശാസ്ത്രവും', sub: '10 ഭാഷകളിലായി 30 സനാതന ആചാരങ്ങളുടെ ശാസ്ത്രീയ ഗുണങ്ങൾ അറിയുക.', know: 'കൂടുതൽ അറിയുക' }
+];
+
+const PRACTICES = [
+  { id: 1, icon: '🔱', cat: 'Daily Rituals', en: 'Applying Tilak on Forehead', hi: 'माथे पर तिलक लगाना', sciEn: 'Stimulates the Ajna chakra (pineal & pituitary region), improves concentration, and sandalwood/kumkum cools the forehead nerves.', sciHi: 'यह भौंहों के बीच पीनियल और पिट्यूटरी ग्रंथि को सक्रिय करता है, एकाग्रता बढ़ाता है और मस्तिष्क को शीतलता देता है।' },
+  { id: 2, icon: '🙏', cat: 'Social & Nature', en: 'Joining Palms in Namaste', hi: 'नमस्ते करना', sciEn: 'Presses acupressure points on fingertips linked to eyes, ears, and mind while preventing germ transmission through physical contact.', sciHi: 'उंगलियों के एक्यूप्रेशर बिंदु दबते हैं जो आँखों और मस्तिष्क के लिए लाभकारी हैं, साथ ही संक्रमण से बचाव होता है।' },
+  { id: 3, icon: '☀️', cat: 'Yoga & Mind', en: 'Surya Namaskar (Sun Salutation)', hi: 'सूर्य नमस्कार करना', sciEn: '12 dynamic yoga postures synchronized with breath boost cardiovascular health, flexibility, vitamin D synthesis, and circadian rhythm.', sciHi: '12 योगासनों का यह क्रम हृदय स्वास्थ्य, लचीलापन, विटामिन-D और शरीर की जैविक घड़ी (Circadian Rhythm) को संतुलित करता है।' },
+  { id: 4, icon: '🏺', cat: 'Health & Diet', en: 'Drinking Water from Copper Vessel', hi: 'तांबे के बर्तन में पानी पीना', sciEn: 'Oligodynamic effect of copper ions destroys harmful bacteria like E. coli, boosts immunity, and aids digestion.', sciHi: 'तांबे के सूक्ष्म कण पानी के हानिकारक बैक्टीरिया को नष्ट करते हैं, पाचन सुधारते हैं और रोग प्रतिरोधक क्षमता बढ़ाते हैं।' },
+  { id: 5, icon: '🦶', cat: 'Social & Nature', en: 'Touching Elders’ Feet (Charan Sparsh)', hi: 'बड़ों के चरण स्पर्श करना', sciEn: 'Forward bending increases blood circulation to the brain and creates a positive bio-electric neural circuit of humility and calm.', sciHi: 'आगे झुकने से मस्तिष्क में रक्त संचार बढ़ता है और विनम्रता से तनाव कम करने वाले न्यूरो-हार्मोन सक्रिय होते हैं।' },
+  { id: 6, icon: '🔔', cat: 'Daily Rituals', en: 'Ringing Temple Bells', hi: 'मंदिर की घंटी बजाना', sciEn: 'Sharp bell resonance lasting 7+ seconds synchronizes left and right brain hemispheres and clears distracting thoughts.', sciHi: 'घंटी की 7 सेकंड तक गूंजने वाली ध्वनि मस्तिष्क के दाएं और बाएं हिस्सों में संतुलन बनाती है और एकाग्रता लाती है।' },
+  { id: 7, icon: '🌱', cat: 'Health & Diet', en: 'Worshipping & Consuming Tulsi', hi: 'तुलसी पूजन और सेवन', sciEn: 'Tulsi releases high oxygen/ozone, acts as a potent adaptogen, lowers stress cortisol, and fights respiratory microbes.', sciHi: 'तुलसी वातावरण को शुद्ध करती है और एक प्राकृतिक एंटी-बैक्टीरियल व तनाव कम करने वाली औषधि है।' },
+  { id: 8, icon: '🍽️', cat: 'Health & Diet', en: 'Sitting on the Floor to Eat (Sukhasana)', hi: 'जमीन पर बैठकर भोजन करना', sciEn: 'Cross-legged posture flexes abdominal muscles, improves blood flow to the stomach, and prevents overeating.', sciHi: 'सुखासन में बैठने से पाचन तंत्र में रक्त प्रवाह बढ़ता है और पेट भरने का संकेत मस्तिष्क को समय पर मिलता है।' },
+{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
+{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
+{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
+{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
+{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
+{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
+{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
+{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
+{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
+{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
+{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
+{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
+{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
+{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
+{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
+{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
+{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
+{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
+{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
+{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
+{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
+{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
+];
+const QUIZ_QUESTIONS = [
+{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
+{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
+{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy',{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
+{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
+{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
+{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
+{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
+{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
+{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
+{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
+{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
+{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
+{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
+{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
+{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
+{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
+{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
+{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
+{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
+{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
+{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
+{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
+{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
+{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
+];
+const QUIZ_QUESTIONS = [
+{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
+{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
+{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy',{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
+{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
+{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
+{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
+{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
+{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
+{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
+{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
+{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
+{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
+{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
+{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
+{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
+{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
+{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
+{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
+{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
+{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
+{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
+{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
+{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
+{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
+];
+const QUIZ_QUESTIONS = [
+{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
+{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
+{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy',{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
+{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
+{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
+{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
+{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
+{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
+{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
+{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
+{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
+{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
+{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
+{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
+{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
+{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
+{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
+{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
+{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
+{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
+{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
+{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
+{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
+{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
+];
+const QUIZ_QUESTIONS = [
+{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
+{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
+{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy','Photosynthesis', 'Mitosis arrest', 'Dehydration'], ans: 0 },
+  { q: 'Why do we sit cross-legged (Sukhasana) while eating?', opts: ['To sleep faster', 'Improves stomach blood flow & digestion', 'Increases height', 'Blocks blood flow'], ans: 1 },
+  { q: 'Which compound in turmeric provides strong anti-inflammatory benefits?', opts: ['Caffeine', 'Curcumin', 'Nicotine', 'Glucose'], ans: 1 }
+];
+
+let currentLang = LANGUAGES[0];
+let bookmarks = JSON.parse(localStorage.getItem('ssc_bookmarks') || '[]');
+let selectedPractice = null;
+let quizIdx = 0, quizScore = 0;
+let breathTimer = null, breathState = 0;
+
+function init() {
+  const langBar = document.getElementById('langBar');
+  LANGUAGES.forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'lang-btn' + (l.code === currentLang.code ? ' active' : '');
+    btn.textContent = l.name;
+    btn.onclick = () => setLanguage(l, btn);
+    langBar.appendChild(btn);
+  });
+  renderPractices();
+  renderQuiz();
+  renderRoutine();
+  renderExtras();
+}
+
+function setLanguage(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('ui-title').textContent = lang.title;
+  document.getElementById('ui-hero-title').textContent = lang.hero;
+  document.getElementById('ui-hero-sub').textContent = lang.sub;
+  renderPractices();
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tabId).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+function toggleBookmark(id, e) {
+  e.stopPropagation();
+  if (bookmarks.includes(id)) bookmarks = bookmarks.filter(x => x !== id);
+  else bookmarks.push(id);
+  localStorage.setItem('ssc_bookmarks', JSON.stringify(bookmarks));
+  renderPractices();
+}
+
+function renderPractices() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const cat = document.getElementById('catFilter').value;
+  const grid = document.getElementById('practicesGrid');
+  grid.innerHTML = '';
+
+  const filtered = PRACTICES.filter(p => {
+    const matchText = p.en.toLowerCase().includes(q) || p.hi.includes(q) || p.sciEn.toLowerCase().includes(q);
+    const matchCat = cat === 'All' ? true : (cat === 'Saved' ? bookmarks.includes(p.id) : p.cat === cat);
+    return matchText && matchCat;
+  });
+
+  filtered.forEach(p => {
+    const title = currentLang.code === 'hi' ? p.hi : p.en;
+    const sci = currentLang.code === 'hi' ? p.sciHi : p.sciEn;
+    const isFav = bookmarks.includes(p.id);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-banner">
+        ${p.icon}
+        <button class="fav-btn" onclick="toggleBookmark(${p.id}, event)">${isFav ? '❤️' : '🤍'}</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="card-cat">${p.cat}</span>
+          <h3>${p.id}. ${title}</h3>
+          <p>${sci.substring(0, 85)}...</p>
+        </div>
+        <button class="btn-maroon" onclick="openModal(${p.id})">${currentLang.know}</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openModal(id) {
+  selectedPractice = PRACTICES.find(p => p.id === id);
+  const title = currentLang.code === 'hi' ? selectedPractice.hi : selectedPractice.en;
+  const sci = currentLang.code === 'hi' ? selectedPractice.sciHi : selectedPractice.sciEn;
+  document.getElementById('modalIcon').textContent = selectedPractice.icon;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalCat').textContent = selectedPractice.cat;
+  document.getElementById('modalDesc').textContent = `${selectedPractice.en} (${selectedPractice.hi})`;
+  document.getElementById('modalScience').textContent = sci;
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function closeModal() {
+  window.speechSynthesis.cancel();
+  document.getElementById('detailModal').classList.remove('open');
+}
+
+function speakCurrent() {
+  if (!selectedPractice) return;
+  window.speechSynthesis.cancel();
+  const text = currentLang.code === 'hi'
+    ? `${selectedPractice.hi}. वैज्ञानिक लाभ: ${selectedPractice.sciHi}`
+    : `${selectedPractice.en}. Scientific benefit: ${selectedPractice.sciEn}`;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = currentLang.tts;
+  window.speechSynthesis.speak(utter);
+}
+
+function openVideoSearch() {
+  if (!selectedPractice) return;
+  const query = encodeURIComponent(`Scientific benefits of ${selectedPractice.en} Indian tradition`);
+  window.open(`https://youtube.com{query}`, '_blank');
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quizArea');
+  if (quizIdx >= QUIZ_QUESTIONS.length) {
+    area.innerHTML = `
+      <h3>🎉 Quiz Completed! Score: ${quizScore} / ${QUIZ_QUESTIONS.length}</h3>
+      <div class="cert-box">
+        <h2>🏆 Certificate of Appreciation</h2>
+        <p>Awarded by <strong>Sanatan Science Club</strong></p>
+        <p style="margin:12px 0; font-size:1.1rem;">For demonstrating outstanding knowledge of Scientific Indian Traditions!</p>
+        <p>Score: <strong>${quizScore}/${QUIZ_QUESTIONS.length}</strong> | Date: ${new Date().toLocaleDateString()}</p>
+      </div>
+      <div class="action-row">
+        <button class="btn-maroon" style="max-width:180px;" onclick="window.print()">🖨️ Print Certificate</button>
+        <button class="btn-maroon" style="max-width:180px;" onclick="quizIdx=0;quizScore=0;renderQuiz()">🔄 Retake Quiz</button>
+      </div>
+    `;
+    return;
+  }
+  const item = QUIZ_QUESTIONS[quizIdx];
+  area.innerHTML = `<p><strong>Question ${quizIdx + 1} of ${QUIZ_QUESTIONS.length}:</strong> ${item.q}</p>` +
+    item.opts.map((opt, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${opt}</button>`).join('');
+}
+
+function answerQuiz(i) {
+  if (i === QUIZ_QUESTIONS[quizIdx].ans) quizScore++;
+  quizIdx++;
+  renderQuiz();
+}
+
+function renderRoutine() {
+  const box = document.getElementById('routineChecklist');
+  box.innerHTML = PRACTICES.slice(0, 12).map(p => `
+    <label style="background:#fff9ef; padding:10px; border:1px solid #e6cfa7; border-radius:8px; display:flex; gap:8px; align-items:center;">
+      <input type="checkbox" checked> <span>${p.icon} ${p.en}</span>
+    </label>
+  `).join('');
+}
+
+function renderExtras() {
+  const fests = [
+    { icon: '🪔', name: 'Diwali (Ghee Lamps)', sci: 'Post-monsoon insects are eliminated by lighting thousands of oil/ghee lamps and lime-washing homes.' },
+    { icon: '🎨', name: 'Holi (Natural Colors)', sci: 'Spring season change triggers viral lethargy; herbal powders (turmeric, neem, palash) cleanse skin and uplift mood.' },
+    { icon: '🪁', name: 'Makar Sankranti (Kite Flying)', sci: 'Exposes the body to winter morning sunlight for essential Vitamin D synthesis alongside sesame-jaggery warmth.' }
+  ];
+  document.getElementById('festivalsGrid').innerHTML = fests.map(f => `
+    <div class="card"><div class="card-banner">${f.icon}</div><div class="card-body"><h3>${f.name}</h3><p>${f.sci}</p></div></div>
+  `).join('');
+
+  document.getElementById('juniorQuizArea').innerHTML = `
+    <p><strong>Kids Question:</strong> Which plant gives lots of oxygen and is worshipped in Indian courtyards?</p>
+    <button class="quiz-opt" onclick="alert('Correct! 🌟 Tulsi is a super medicinal plant!')">🌿 Tulsi (Holy Basil)</button>
+    <button class="quiz-opt" onclick="alert('Try again! Hint: It has green medicinal leaves.')">🌵 Cactus</button>
+  `;
+
+  const ritu = [
+    { icon: '❄️', name: 'Shishira & Hemanta (Winter)', sci: 'Strong digestive fire: include sesame (til), jaggery, ghee, nuts, and warm spices.' },
+    { icon: '☀️', name: 'Grishma (Summer)', sci: 'Cooling hydration: buttermilk (chaas), bael sharbat, coconut water, and light meals.' },
+    { icon: '🌧️', name: 'Varsha (Monsoon)', sci: 'Boost immunity: ginger, turmeric, black pepper, boiled water, and light warm soups.' }
+  ];
+  document.getElementById('rituGrid').innerHTML = ritu.map(r => `
+    <div class="card"><div class="card-banner">${r.icon}</div><div class="card-body"><h3>${r.name}</h3><p>${r.sci}</p></div></div>
+  `).join('');
+
+  const rishis = [
+    { icon: '🔭', name: 'Aryabhata (476 CE)', sci: 'Calculated Pi accurately, explained solar/lunar eclipses scientifically, and Earth’s axial rotation.' },
+    { icon: '🩺', name: 'Acharya Sushruta', sci: 'Father of Surgery; documented 300+ surgical procedures and 120+ instruments in Sushruta Samhita.' },
+    { icon: '🌿', name: 'Acharya Charaka', sci: 'Pioneer of Ayurveda; authored Charaka Samhita focusing on preventive medicine, immunity, and digestion.' }
+  ];
+  document.getElementById('rishisGrid').innerHTML = rishis.map(r => `
+    <div class="card"><div class="card-banner">${r.icon}</div><div class="card-body"><h3>${r.name}</h3><p>${r.sci}</p></div></div>
+  `).join('');
+}
+
+function toggleBreathing() {
+  const circle = document.getElementById('breathCircle');
+  const btn = document.getElementById('breathBtn');
+  if (breathTimer) {
+    clearInterval(breathTimer);
+    breathTimer = null;
+    circle.style.transform = 'scale(1)';
+    circle.textContent = 'Ready';
+    btn.textContent = 'Start Breathing';
+    return;
+  }
+  btn.textContent = 'Stop';
+  const phases = [
+    { text: 'Inhale (4s)', scale: 1.35 },
+    { text: 'Hold (4s)', scale: 1.35 },
+    { text: 'Exhale (4s)', scale: 0.95 },
+    { text: 'Hold (4s)', scale: 0.95 }
+  ];
+  const step = () => {
+    const p = phases[breathState % 4];
+    circle.textContent = p.text;
+    circle.style.transform = `scale(${p.scale})`;
+    breathState++;
+  };
+  step();
+  breathTimer = setInterval(step, 4000);
+}
+
+function generateMemberCard() {
+  const name = document.getElementById('memberNameInput').value.trim() || 'Sanatan Explorer';
+Use code with caution.
+const idNum = 'SSC-' + Math.floor(100000 + Math.random() * 900000);
+document.getElementById('memberCardDisplay').innerHTML = `
+
+ॐ
+SANATAN SCIENCE CLUB
+OFFICIAL MEMBER PASS
+${name}
+Member ID: ${idNum}
+Vasudhaiva Kutumbakam
+🖨️ Print Card
+
+`;
+}
+init();
+</BODY>
+  </HTML>
+  
 
