@@ -1,930 +1,1031 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanatan Science Club</title>
-<style>
-  :root {
-    --maroon: #4a1212;
-    --dark-maroon: #2d0909;
-    --saffron: #e65100;
-    --gold: #f5b041;
-    --cream: #fdf6e9;
-    --card-bg: #fff9ef;
-    --text-dark: #2c1810;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-  body { background: var(--cream); color: var(--text-dark); line-height: 1.6; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanatan Science Club | Ancient Wisdom Meets Modern Science</title>
+  <style>
+    :root {
+      --saffron: #ea580c;
+      --saffron-dark: #c2410c;
+      --gold: #d97706;
+      --amber-bg: #fffbeb;
+      --cream: #fef3c7;
+      --teal: #0f766e;
+      --text-dark: #1f2937;
+      --text-muted: #4b5563;
+      --card-bg: #ffffff;
+    }
 
-  header {
-    background: linear-gradient(90deg, var(--dark-maroon), var(--maroon));
-    color: #fff;
-    padding: 14px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 3px solid var(--gold);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .logo { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: bold; color: var(--gold); }
-  .om-circle {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: radial-gradient(circle, #ffd54f, #e65100);
-    color: var(--dark-maroon); display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; font-weight: bold; box-shadow: 0 0 12px rgba(245,176,65,0.6);
-  }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  nav button {
-    background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(245,176,65,0.4);
-    padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; transition: 0.2s;
-  }
-  nav button.active, nav button:hover { background: var(--gold); color: var(--dark-maroon); font-weight: bold; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-  .hero {
-    background: linear-gradient(rgba(45,9,9,0.82), rgba(74,18,18,0.88)),
-                url('https://unsplash.com') center/cover;
-    color: #fff; text-align: center; padding: 48px 20px; border-bottom: 4px solid var(--saffron);
-  }
-  .hero h1 { color: var(--gold); font-size: 2.3rem; margin-bottom: 10px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
-  .hero p { max-width: 720px; margin: 0 auto 20px; font-size: 1.05rem; color: #fcebd5; }
+    body {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 50%, #ffedd5 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
 
-  .lang-bar {
-    background: #3b0d0d; padding: 12px 16px; display: flex; flex-wrap: wrap;
-    justify-content: center; gap: 8px; border-bottom: 2px solid var(--gold);
-  }
-  .lang-btn {
-    background: #fff3e0; color: var(--maroon); border: 1px solid var(--gold);
-    padding: 5px 12px; border-radius: 16px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-  }
-  .lang-btn.active { background: var(--saffron); color: #fff; border-color: #fff; }
+    /* Header & Navbar */
+    header {
+      background: linear-gradient(90deg, #7c2d12, #9a3412, #b45309);
+      color: white;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
 
-  .container { max-width: 1250px; margin: 24px auto; padding: 0 16px; }
-  .section { display: none; }
-  .section.active { display: block; }
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; justify-content: space-between; }
-  .controls input, .controls select {
-    padding: 10px 14px; border-radius: 8px; border: 1px solid #d4b483; background: #fff; font-size: 0.95rem;
-  }
-  .controls input { flex: 1; min-width: 220px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
-  .card {
-    background: var(--card-bg); border: 1px solid #e6cfa7; border-radius: 12px;
-    overflow: hidden; box-shadow: 0 4px 10px rgba(74,18,18,0.08); display: flex; flex-direction: column;
-    transition: transform 0.2s;
-  }
-  .card:hover { transform: translateY(-4px); }
-  .card-banner {
-    height: 110px; background: linear-gradient(135deg, #d84315, #f5b041);
-    display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;
-  }
-  .fav-btn {
-    position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.9);
-    border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 1rem;
-  }
-  .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .card-cat { font-size: 0.75rem; color: var(--saffron); font-weight: bold; text-transform: uppercase; }
-  .card h3 { font-size: 1.05rem; margin: 4px 0 8px; color: var(--maroon); }
-  .card p { font-size: 0.88rem; color: #5c3a21; margin-bottom: 12px; }
-  .btn-maroon {
-    background: var(--maroon); color: #fff; border: none; padding: 8px 12px;
-    border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; transition: 0.2s;
-  }
-  .btn-maroon:hover { background: var(--saffron); }
+    .brand span.om {
+      background: #ea580c;
+      color: white;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      border: 2px solid #fde68a;
+    }
 
-  .feature-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; }
-  .f-card {
-    padding: 20px; border-radius: 12px; color: #fff; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  }
-  .f1 { background: linear-gradient(135deg, #b71c1c, #e53935); }
-  .f2 { background: linear-gradient(135deg, #e65100, #fb8c00); }
-  .f3 { background: linear-gradient(135deg, #1b5e20, #43a047); }
-  .f4 { background: linear-gradient(135deg, #4a148c, #8e24aa); }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-    align-items: center; justify-content: center; padding: 16px; z-index: 200;
-  }
-  .modal.open { display: flex; }
-  .modal-box {
-    background: #fffdf8; max-width: 600px; width: 100%; border-radius: 14px;
-    padding: 24px; border: 3px solid var(--gold); max-height: 90vh; overflow-y: auto; position: relative;
-  }
-  .close-modal {
-    position: absolute; top: 12px; right: 16px; font-size: 1.5rem; cursor: pointer; border: none; background: none;
-  }
-  .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .action-row button {
-    padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600;
-  }
+    .nav-btn {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: 1px solid rgba(253,230,138,0.3);
+      padding: 7px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
 
-  .panel { background: #fff; border: 2px solid #e6cfa7; border-radius: 12px; padding: 22px; margin-bottom: 20px; }
-  .quiz-opt {
-    display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 8px 0;
-    border: 1px solid #d4b483; border-radius: 8px; background: #fff9ef; cursor: pointer;
-  }
-  .quiz-opt:hover { background: #ffe0b2; }
-  .cert-box {
-    border: 6px double var(--maroon); background: linear-gradient(135deg, #fff8e1, #ffecb3);
-    padding: 28px; text-align: center; border-radius: 12px; margin-top: 16px;
-  }
-  .breath-circle {
-    width: 150px; height: 150px; border-radius: 50%; margin: 20px auto;
-    background: radial-gradient(circle, var(--gold), var(--saffron));
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: bold; font-size: 1.2rem; transition: transform 4s ease-in-out;
-  }
+    .nav-btn:hover, .nav-btn.active {
+      background: #f59e0b;
+      color: #451a03;
+      border-color: #fde68a;
+    }
 
-  footer {
-    background: var(--dark-maroon); color: #fcebd5; text-align: center;
-    padding: 24px 16px; margin-top: 40px; border-top: 3px solid var(--gold);
-  }
-</style>
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(rgba(69, 26, 3, 0.82), rgba(124, 45, 18, 0.88)),
+                  url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 45px 20px;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .hero h1 { font-size: 2.2rem; color: #fde68a; margin-bottom: 10px; }
+    .hero p { max-width: 750px; margin: 0 auto 22px; font-size: 1.05rem; color: #ffedd5; }
+
+    /* Language Bar */
+    .lang-bar {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px);
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(253,230,138,0.4);
+    }
+
+    .lang-title { font-size: 0.9rem; color: #fde68a; margin-bottom: 8px; font-weight: 600; }
+
+    .lang-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: white;
+      color: #7c2d12;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active, .lang-btn:hover {
+      background: #f59e0b;
+      color: #451a03;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main { max-width: 1200px; margin: 28px auto; padding: 0 18px; }
+
+    .section-panel { display: none; animation: fadeIn 0.3s ease; }
+    .section-panel.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 { font-size: 1.8rem; color: #9a3412; margin-bottom: 6px; }
+    .section-header p { color: var(--text-muted); }
+
+    /* Filter & Search */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 14px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 22px;
+    }
+
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .filter-btn {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      padding: 6px 13px;
+      border-radius: 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+    .search-box {
+      padding: 8px 14px;
+      border: 2px solid #fed7aa;
+      border-radius: 20px;
+      min-width: 240px;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(124,45,18,0.08);
+      border: 1px solid #fed7aa;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(124,45,18,0.14); }
+
+    .card-top {
+      background: linear-gradient(135deg, #ffedd5, #fde68a);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: #0f766e;
+      color: white;
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn {
+      background: white;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #d97706;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .card-icon { font-size: 2rem; margin-bottom: 6px; }
+    .card-body h3 { color: #7c2d12; font-size: 1.15rem; margin-bottom: 4px; }
+    .card-sub { color: #b45309; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+    .card-desc { font-size: 0.92rem; color: #374151; line-height: 1.5; margin-bottom: 14px; flex: 1; }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-audio {
+      background: #ccfbf1;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-more {
+      flex: 1;
+      background: var(--saffron);
+      color: white;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-more:hover { background: var(--saffron-dark); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: white;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      border-top: 6px solid var(--saffron);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Interactive Boxes (Quiz, Timer, Routine, Card) */
+    .box-card {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      border: 1px solid #fed7aa;
+      margin-bottom: 22px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 15px;
+      margin: 8px 0;
+      background: #fff7ed;
+      border: 2px solid #fed7aa;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .quiz-option:hover { background: #ffedd5; }
+    .quiz-option.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-option.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    /* Certificate & Membership Card */
+    .cert-preview {
+      border: 6px double #d97706;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      padding: 26px;
+      border-radius: 14px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .member-card {
+      max-width: 420px;
+      margin: 18px auto 0;
+      background: linear-gradient(135deg, #7c2d12, #b45309);
+      color: white;
+      padding: 22px;
+      border-radius: 16px;
+      border: 2px solid #fde68a;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Pranayama Circle */
+    .breath-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde68a, #ea580c);
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.2rem;
+      transition: transform 4s ease-in-out;
+      box-shadow: 0 0 25px rgba(234,88,12,0.4);
+    }
+
+    .breath-circle.expand { transform: scale(1.25); }
+
+    input[type="text"] {
+      padding: 10px 14px;
+      border: 2px solid #fed7aa;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 320px;
+      margin: 8px 0;
+    }
+
+    footer {
+      background: #451a03;
+      color: #fde68a;
+      text-align: center;
+      padding: 22px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">
-    <div class="om-circle">ॐ</div>
-    <span id="ui-title">Sanatan Science Club</span>
-  </div>
-  <nav>
-    <button class="active" onclick="showTab('practices', this)">30 Practices</button>
-    <button onclick="showTab('quiz', this)">Quiz & Certificate</button>
-    <button onclick="showTab('routine', this)">Daily Routine</button>
-    <button onclick="showTab('kids', this)">Kids & Festivals</button>
-    <button onclick="showTab('ayurveda', this)">Ayurveda & Rishis</button>
-    <button onclick="showTab('yoga', this)">Pranayama Timer</button>
-    <button onclick="showTab('member', this)">Join Club</button>
-  </nav>
-</header>
-
-<div class="hero">
-  <h1 id="ui-hero-title">Ancient Indian Wisdom Meets Modern Science</h1>
-  <p id="ui-hero-sub">Explore the scientific, physiological, and psychological benefits behind 30 timeless Sanatan traditions across 10 Indian languages.</p>
-</div>
-
-<div class="lang-bar" id="langBar"></div>
-
-<div class="container">
-
-  <div id="sec-practices" class="section active">
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search practice (e.g., Tilak, Surya Namaskar, Fasting)..." oninput="renderPractices()">
-      <select id="catFilter" onchange="renderPractices()">
-        <option value="All">All Categories</option>
-        <option value="Daily Rituals">Daily Rituals</option>
-        <option value="Health & Diet">Health & Diet</option>
-        <option value="Yoga & Mind">Yoga & Mind</option>
-        <option value="Social & Nature">Social & Nature</option>
-        <option value="Saved">★ Saved Bookmarks</option>
-      </select>
-    </div>
-    <div class="grid" id="practicesGrid"></div>
-
-    <div class="feature-banners">
-      <div class="f-card f1" onclick="showTab('practices')">
-        <h3>🔬 Science Behind It</h3>
-        <p>Evidence-based neurological & biological insights into daily traditions.</p>
-      </div>
-      <div class="f-card f2" onclick="showTab('ayurveda')">
-        <h3>🌿 Key Benefits & Ayurveda</h3>
-        <p>Holistic immunity, circadian rhythm balance & seasonal Ritucharya.</p>
-      </div>
-      <div class="f-card f3" onclick="showTab('quiz')">
-        <h3>🏆 Test Your Knowledge!</h3>
-        <p>Take the interactive quiz and earn your printable club certificate.</p>
-      </div>
-      <div class="f-card f4" onclick="showTab('member')">
-        <h3>🙏 Join the Sanatan Movement</h3>
-        <p>Generate your official Sanatan Science Club membership card.</p>
+  <header>
+    <div class="nav-container">
+      <div class="brand"><span class="om">ॐ</span> <span id="uiBrand">Sanatan Science Club</span></div>
+      <div class="nav-tabs" id="navTabs">
+        <button class="nav-btn active" data-tab="practices" id="tabPractices">30 Practices</button>
+        <button class="nav-btn" data-tab="quiz" id="tabQuiz">Quiz & Certificate</button>
+        <button class="nav-btn" data-tab="routine" id="tabRoutine">Daily Routine</button>
+        <button class="nav-btn" data-tab="kids" id="tabKids">Kids & Festivals</button>
+        <button class="nav-btn" data-tab="ayurveda" id="tabAyurveda">Ayurveda & Rishis</button>
+        <button class="nav-btn" data-tab="pranayama" id="tabPranayama">Pranayama Timer</button>
+        <button class="nav-btn" data-tab="join" id="tabJoin">Join Club</button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div id="sec-quiz" class="section">
-    <div class="panel">
-      <h2>Sanatan Science Knowledge Quiz</h2>
-      <div id="quizArea"></div>
-    </div>
-  </div>
-
-  <div id="sec-routine" class="section">
-    <div class="panel">
-      <h2>📅 Dinacharya: Daily Routine Planner</h2>
-      <p>Select practices to build your personal daily routine and print/save it.</p>
-      <div id="routineChecklist" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:16px 0;"></div>
-      <button class="btn-maroon" style="max-width:220px;" onclick="window.print()">🖨️ Print / Save Routine</button>
-    </div>
-  </div>
-
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanatan Science Club</title>
-<style>
-  :root {
-    --maroon: #4a1212;
-    --dark-maroon: #2d0909;
-    --saffron: #e65100;
-    --gold: #f5b041;
-    --cream: #fdf6e9;
-    --card-bg: #fff9ef;
-    --text-dark: #2c1810;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-  body { background: var(--cream); color: var(--text-dark); line-height: 1.6; }
-
-  header {
-    background: linear-gradient(90deg, var(--dark-maroon), var(--maroon));
-    color: #fff;
-    padding: 14px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 3px solid var(--gold);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .logo { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: bold; color: var(--gold); }
-  .om-circle {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: radial-gradient(circle, #ffd54f, #e65100);
-    color: var(--dark-maroon); display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; font-weight: bold; box-shadow: 0 0 12px rgba(245,176,65,0.6);
-  }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  nav button {
-    background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(245,176,65,0.4);
-    padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; transition: 0.2s;
-  }
-  nav button.active, nav button:hover { background: var(--gold); color: var(--dark-maroon); font-weight: bold; }
-
-  .hero {
-    background: linear-gradient(rgba(45,9,9,0.82), rgba(74,18,18,0.88)),
-                url('https://unsplash.com') center/cover;
-    color: #fff; text-align: center; padding: 48px 20px; border-bottom: 4px solid var(--saffron);
-  }
-  .hero h1 { color: var(--gold); font-size: 2.3rem; margin-bottom: 10px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
-  .hero p { max-width: 720px; margin: 0 auto 20px; font-size: 1.05rem; color: #fcebd5; }
-
-  .lang-bar {
-    background: #3b0d0d; padding: 12px 16px; display: flex; flex-wrap: wrap;
-    justify-content: center; gap: 8px; border-bottom: 2px solid var(--gold);
-  }
-  .lang-btn {
-    background: #fff3e0; color: var(--maroon); border: 1px solid var(--gold);
-    padding: 5px 12px; border-radius: 16px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-  }
-  .lang-btn.active { background: var(--saffron); color: #fff; border-color: #fff; }
-
-  .container { max-width: 1250px; margin: 24px auto; padding: 0 16px; }
-  .section { display: none; }
-  .section.active { display: block; }
-
-  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; justify-content: space-between; }
-  .controls input, .controls select {
-    padding: 10px 14px; border-radius: 8px; border: 1px solid #d4b483; background: #fff; font-size: 0.95rem;
-  }
-  .controls input { flex: 1; min-width: 220px; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
-  .card {
-    background: var(--card-bg); border: 1px solid #e6cfa7; border-radius: 12px;
-    overflow: hidden; box-shadow: 0 4px 10px rgba(74,18,18,0.08); display: flex; flex-direction: column;
-    transition: transform 0.2s;
-  }
-  .card:hover { transform: translateY(-4px); }
-  .card-banner {
-    height: 110px; background: linear-gradient(135deg, #d84315, #f5b041);
-    display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;
-  }
-  .fav-btn {
-    position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.9);
-    border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 1rem;
-  }
-  .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .card-cat { font-size: 0.75rem; color: var(--saffron); font-weight: bold; text-transform: uppercase; }
-  .card h3 { font-size: 1.05rem; margin: 4px 0 8px; color: var(--maroon); }
-  .card p { font-size: 0.88rem; color: #5c3a21; margin-bottom: 12px; }
-  .btn-maroon {
-    background: var(--maroon); color: #fff; border: none; padding: 8px 12px;
-    border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; transition: 0.2s;
-  }
-  .btn-maroon:hover { background: var(--saffron); }
-
-  .feature-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; }
-  .f-card {
-    padding: 20px; border-radius: 12px; color: #fff; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  }
-  .f1 { background: linear-gradient(135deg, #b71c1c, #e53935); }
-  .f2 { background: linear-gradient(135deg, #e65100, #fb8c00); }
-  .f3 { background: linear-gradient(135deg, #1b5e20, #43a047); }
-  .f4 { background: linear-gradient(135deg, #4a148c, #8e24aa); }
-
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-    align-items: center; justify-content: center; padding: 16px; z-index: 200;
-  }
-  .modal.open { display: flex; }
-  .modal-box {
-    background: #fffdf8; max-width: 600px; width: 100%; border-radius: 14px;
-    padding: 24px; border: 3px solid var(--gold); max-height: 90vh; overflow-y: auto; position: relative;
-  }
-  .close-modal {
-    position: absolute; top: 12px; right: 16px; font-size: 1.5rem; cursor: pointer; border: none; background: none;
-  }
-  .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .action-row button {
-    padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600;
-  }
-
-  .panel { background: #fff; border: 2px solid #e6cfa7; border-radius: 12px; padding: 22px; margin-bottom: 20px; }
-  .quiz-opt {
-    display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 8px 0;
-    border: 1px solid #d4b483; border-radius: 8px; background: #fff9ef; cursor: pointer;
-  }
-  .quiz-opt:hover { background: #ffe0b2; }
-  .cert-box {
-    border: 6px double var(--maroon); background: linear-gradient(135deg, #fff8e1, #ffecb3);
-    padding: 28px; text-align: center; border-radius: 12px; margin-top: 16px;
-  }
-  .breath-circle {
-    width: 150px; height: 150px; border-radius: 50%; margin: 20px auto;
-    background: radial-gradient(circle, var(--gold), var(--saffron));
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: bold; font-size: 1.2rem; transition: transform 4s ease-in-out;
-  }
-
-  footer {
-    background: var(--dark-maroon); color: #fcebd5; text-align: center;
-    padding: 24px 16px; margin-top: 40px; border-top: 3px solid var(--gold);
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo">
-    <div class="om-circle">ॐ</div>
-    <span id="ui-title">Sanatan Science Club</span>
-  </div>
-  <nav>
-    <button class="active" onclick="showTab('practices', this)">30 Practices</button>
-    <button onclick="showTab('quiz', this)">Quiz & Certificate</button>
-    <button onclick="showTab('routine', this)">Daily Routine</button>
-    <button onclick="showTab('kids', this)">Kids & Festivals</button>
-    <button onclick="showTab('ayurveda', this)">Ayurveda & Rishis</button>
-    <button onclick="showTab('yoga', this)">Pranayama Timer</button>
-    <button onclick="showTab('member', this)">Join Club</button>
-  </nav>
-</header>
-
-<div class="hero">
-  <h1 id="ui-hero-title">Ancient Indian Wisdom Meets Modern Science</h1>
-  <p id="ui-hero-sub">Explore the scientific, physiological, and psychological benefits behind 30 timeless Sanatan traditions across 10 Indian languages.</p>
-</div>
-
-<div class="lang-bar" id="langBar"></div>
-
-<div class="container">
-
-  <div id="sec-practices" class="section active">
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search practice (e.g., Tilak, Surya Namaskar, Fasting)..." oninput="renderPractices()">
-      <select id="catFilter" onchange="renderPractices()">
-        <option value="All">All Categories</option>
-        <option value="Daily Rituals">Daily Rituals</option>
-        <option value="Health & Diet">Health & Diet</option>
-        <option value="Yoga & Mind">Yoga & Mind</option>
-        <option value="Social & Nature">Social & Nature</option>
-        <option value="Saved">★ Saved Bookmarks</option>
-      </select>
-    </div>
-    <div class="grid" id="practicesGrid"></div>
-
-    <div class="feature-banners">
-      <div class="f-card f1" onclick="showTab('practices')">
-        <h3>🔬 Science Behind It</h3>
-        <p>Evidence-based neurological & biological insights into daily traditions.</p>
-      </div>
-      <div class="f-card f2" onclick="showTab('ayurveda')">
-        <h3>🌿 Key Benefits & Ayurveda</h3>
-        <p>Holistic immunity, circadian rhythm balance & seasonal Ritucharya.</p>
-      </div>
-      <div class="f-card f3" onclick="showTab('quiz')">
-        <h3>🏆 Test Your Knowledge!</h3>
-        <p>Take the interactive quiz and earn your printable club certificate.</p>
-      </div>
-      <div class="f-card f4" onclick="showTab('member')">
-        <h3>🙏 Join the Sanatan Movement</h3>
-        <p>Generate your official Sanatan Science Club membership card.</p>
+  <section class="hero">
+    <h1 id="heroTitle">Ancient Indian Wisdom Meets Modern Science</h1>
+    <p id="heroSubtitle">Explore the scientific, physiological, and psychological benefits behind 30 timeless Sanatan traditions across 10 Indian languages.</p>
+    <div class="lang-bar">
+      <div class="lang-title" id="langPrompt">🌐 Choose Your Language (10 Languages):</div>
+      <div class="lang-buttons" id="langButtons">
+        <button class="lang-btn active" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="hi">🇮🇳 हिन्दी</button>
+        <button class="lang-btn" data-lang="ta">🇮🇳 தமிழ்</button>
+        <button class="lang-btn" data-lang="te">🇮🇳 తెలుగు</button>
+        <button class="lang-btn" data-lang="kn">🇮🇳 ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="sa">🇮🇳 संस्कृतम्</button>
+        <button class="lang-btn" data-lang="bn">🇮🇳 বাংলা</button>
+        <button class="lang-btn" data-lang="mr">🇮🇳 मराठी</button>
+        <button class="lang-btn" data-lang="gu">🇮🇳 ગુજરાતી</button>
+        <button class="lang-btn" data-lang="ml">🇮🇳 മലയാളം</button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="sec-quiz" class="section">
-    <div class="panel">
-      <h2>Sanatan Science Knowledge Quiz</h2>
-      <div id="quizArea"></div>
-    </div>
-  </div>
-
-  <div id="sec-routine" class="section">
-    <div class="panel">
-      <h2>📅 Dinacharya: Daily Routine Planner</h2>
-      <p>Select practices to build your personal daily routine and print/save it.</p>
-      <div id="routineChecklist" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:16px 0;"></div>
-      <button class="btn-maroon" style="max-width:220px;" onclick="window.print()">🖨️ Print / Save Routine</button>
-    </div>
-  </div>Yoga & Mind">Yoga & Mind</option>
-        <option value="Social & Nature">Social & Nature</option>
-        <option value="Saved">★ Saved Bookmarks</option>
-      </select>
-    </div>
-    <div class="grid" id="practicesGrid"></div>
-
-    <div class="feature-banners">
-      <div class="f-card f1" onclick="showTab('practices')">
-        <h3>🔬 Science Behind It</h3>
-        <p>Evidence-based neurological & biological insights into daily traditions.</p>
-      </div>
-      <div class="f-card f2" onclick="showTab('ayurveda')">
-        <h3>🌿 Key Benefits & Ayurveda</h3>
-        <p>Holistic immunity, circadian rhythm balance & seasonal Ritucharya.</p>
-      </div>
-      <div class="f-card f3" onclick="showTab('quiz')">
-        <h3>🏆 Test Your Knowledge!</h3>
-        <p>Take the interactive quiz and earn your printable club certificate.</p>
-      </div>
-      <div class="f-card f4" onclick="showTab('member')">
-        <h3>🙏 Join the Sanatan Movement</h3>
-        <p>Generate your official Sanatan Science Club membership card.</p>
-      </div>
-    </div>
-  </div>
-
-  <div id="sec-quiz" class="section">
-    <div class="panel">
-      <h2>Sanatan Science Knowledge Quiz</h2>
-      <div id="quizArea"></div>
-    </div>
-  </div>
-
-  <div id="sec-routine" class="section">
-    <div class="panel">
-      <h2>📅 Dinacharya: Daily Routine Planner</h2>
-      <p>Select practices to build your personal daily routine and print/save it.</p>
-      <div id="routineChecklist" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:16px 0;"></div>
-      <button class="btn-maroon" style="max-width:220px;" onclick="window.print()">🖨️ Print / Save Routine</button>
-    </div>
-  </div>
-
-  <div id="sec-kids" class="section">
-    <div class="panel">
-      <h2>🪔 Indian Festivals Science & Kids Corner</h2>
-      <div class="grid" id="festivalsGrid" style="margin-top:16px;"></div>
-    </div>
-    <div class="panel">
-      <h2>🌟 Junior Explorer Quiz (For Kids)</h2>
-      <div id="juniorQuizArea"></div>
-    </div>
-  </div>
-
-  <div id="sec-ayurveda" class="section">
-    <div class="panel">
-      <h2>🥗 Ritucharya: Ayurvedic Seasonal Diet Guide</h2>
-      <div class="grid" id="rituGrid" style="margin-top:14px;"></div>
-    </div>
-    <div class="panel">
-      <h2>🔭 Ancient Indian Scientists & Rishis</h2>
-      <div class="grid" id="rishisGrid" style="margin-top:14px;"></div>
-    </div>
-  </div>
-
-  <div id="sec-yoga" class="section">
-    <div class="panel" style="text-align:center;">
-      <h2>🧘 Interactive Pranayama Breathing Timer (4-4-4-4 Box Breathing)</h2>
-      <p>Follow the expanding and contracting circle to calm your vagus nerve and lower cortisol.</p>
-      <div class="breath-circle" id="breathCircle">Ready</div>
-      <button class="btn-maroon" style="max-width:200px;" onclick="toggleBreathing()" id="breathBtn">Start Breathing</button>
-    </div>
-  </div>
-
-  <div id="sec-member" class="section">
-    <div class="panel">
-      <h2>🪪 Join the Sanatan Movement - Membership Card</h2>
-      <input type="text" id="memberNameInput" placeholder="Enter your full name..." style="padding:10px; width:100%; max-width:340px; border:1px solid #ccc; border-radius:6px;">
-      <button class="btn-maroon" style="max-width:200px; margin-top:10px;" onclick="generateMemberCard()">Generate Card</button>
-      <div id="memberCardDisplay"></div>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="detailModal">
-  <div class="modal-box">
-    <button class="close-modal" onclick="closeModal()">×</button>
-    <div id="modalIcon" style="font-size:3rem;"></div>
-    <h2 id="modalTitle" style="color:var(--maroon); margin:6px 0;"></h2>
-    <p id="modalCat" style="color:var(--saffron); font-weight:bold; font-size:0.85rem;"></p>
-    <p id="modalDesc" style="margin-top:12px;"></p>
-    <div style="background:#fff3e0; padding:12px; border-radius:8px; margin-top:12px; border-left:4px solid var(--saffron);">
-      <strong>🔬 Scientific Benefit:</strong>
-      <p id="modalScience" style="margin-top:4px;"></p>
-    </div>
-    <div class="action-row">
-      <button style="background:#2e7d32; color:#fff;" onclick="speakCurrent()">🔊 Listen Audio</button>
-      <button style="background:#c62828; color:#fff;" onclick="window.speechSynthesis.cancel()">⏹ Stop</button>
-      <button style="background:#1565c0; color:#fff;" onclick="openVideoSearch()">▶️ Watch Video Explanation</button>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <p><strong>वसुधैव कुटुम्बकम् | Vasudhaiva Kutumbakam — The World Is One Family</strong></p>
-  <p style="font-size:0.85rem; margin-top:6px;">© 2026 Sanatan Science Club | Preserving Heritage Through Scientific Understanding</p>
-</footer>
-
-<script>
-const LANGUAGES = [
-  { code: 'en', tts: 'en-IN', name: 'English', title: 'Sanatan Science Club', hero: 'Ancient Indian Wisdom Meets Modern Science', sub: 'Explore the scientific benefits of 30 Sanatan traditions in 10 languages.', know: 'Know More' },
-  { code: 'hi', tts: 'hi-IN', name: 'हिन्दी', title: 'सनातन साइंस क्लब', hero: 'प्राचीन भारतीय ज्ञान और आधुनिक विज्ञान का संगम', sub: '10 भारतीय भाषाओं में 30 सनातन परंपराओं के वैज्ञानिक लाभ जानें।', know: 'और जानें' },
-  { code: 'sa', tts: 'hi-IN', name: 'संस्कृतम्', title: 'सनातन विज्ञान संघः', hero: 'प्राचीन भारतीय ज्ञानम् आधुनिक विज्ञानं च', sub: 'दशसु भाषासु त्रिंशत् सनातन परम्पराणां वैज्ञानिकं लाभं पश्यतु।', know: 'अधिकं जानन्तु' },
-  { code: 'mr', tts: 'mr-IN', name: 'मराठी', title: 'सनातन सायन्स क्लब', hero: 'प्राचीन भारतीय ज्ञान आणि आधुनिक विज्ञान', sub: '१० भारतीय भाषांमध्ये ३० सनातन परंपरांचे वैज्ञानिक फायदे जाणून घ्या.', know: 'अधिक जाणून घ्या' },
-  { code: 'gu', tts: 'gu-IN', name: 'ગુજરાતી', title: 'સનાતન સાયન્સ ક્લબ', hero: 'પ્રાચીન ભારતીય જ્ઞાન અને આધુનિક વિજ્ઞાન', sub: '૧૦ ભાષાઓમાં ૩૦ સનાતન પરંપરાઓના વૈજ્ઞાનિક ફાયદા જાણો.', know: 'વધુ જાણો' },
-  { code: 'bn', tts: 'bn-IN', name: 'বাংলা', title: 'সনাতন সায়েন্স ক্লাব', hero: 'প্রাচীন ভারতীয় জ্ঞান ও আধুনিক বিজ্ঞান', sub: '১০টি ভাষায় ৩০টি সনাতন ঐতিহ্যের বৈজ্ঞানিক উপকারিতা জানুন।', know: 'আরও জানুন' },
-  { code: 'ta', tts: 'ta-IN', name: 'தமிழ்', title: 'சனாதன அறிவியல் மன்றம்', hero: 'பண்டைய இந்திய அறிவும் நவீன அறிவியலும்', sub: '10 மொழிகளில் 30 சனாதன மரபுகளின் அறிவியல் நன்மைகளை அறியுங்கள்.', know: 'மேலும் அறிய' },
-  { code: 'te', tts: 'te-IN', name: 'తెలుగు', title: 'సనాతన సైన్స్ క్లబ్', hero: 'ప్రాచీన భారతీయ జ్ఞానం మరియు ఆధునిక విజ్ఞానం', sub: '10 భాషలలో 30 సనాతన సంప్రదాయాల శాస్త్రీయ ప్రయోజనాలను తెలుసుకోండి.', know: 'మరింత తెలుసుకోండి' },
-  { code: 'kn', tts: 'kn-IN', name: 'ಕನ್ನಡ', title: 'ಸನಾತನ ಸೈನ್ಸ್ ಕ್ಲಬ್', hero: 'ಪ್ರಾಚೀನ ಭಾರತೀಯ ಜ್ಞಾನ ಮತ್ತು ಆಧುನಿಕ ವಿಜ್ಞಾನ', sub: '10 ಭಾಷೆಗಳಲ್ಲಿ 30 ಸನಾತನ ಸಂಪ್ರದಾಯಗಳ ವೈಜ್ಞಾನಿಕ ಪ್ರಯೋಜನಗಳನ್ನು ತಿಳಿಯಿರಿ.', know: 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' },
-  { code: 'ml', tts: 'ml-IN', name: 'മലയാളം', title: 'സനാതന സയൻസ് ക്ലബ്ബ്', hero: 'പുരാതന ഭാരതീയ അറിവും ആധುನിക ശാസ്ത്രവും', sub: '10 ഭാഷകളിലായി 30 സനാതന ആചാരങ്ങളുടെ ശാസ്ത്രീയ ഗുണങ്ങൾ അറിയുക.', know: 'കൂടുതൽ അറിയുക' }
-];
-
-const PRACTICES = [
-  { id: 1, icon: '🔱', cat: 'Daily Rituals', en: 'Applying Tilak on Forehead', hi: 'माथे पर तिलक लगाना', sciEn: 'Stimulates the Ajna chakra (pineal & pituitary region), improves concentration, and sandalwood/kumkum cools the forehead nerves.', sciHi: 'यह भौंहों के बीच पीनियल और पिट्यूटरी ग्रंथि को सक्रिय करता है, एकाग्रता बढ़ाता है और मस्तिष्क को शीतलता देता है।' },
-  { id: 2, icon: '🙏', cat: 'Social & Nature', en: 'Joining Palms in Namaste', hi: 'नमस्ते करना', sciEn: 'Presses acupressure points on fingertips linked to eyes, ears, and mind while preventing germ transmission through physical contact.', sciHi: 'उंगलियों के एक्यूप्रेशर बिंदु दबते हैं जो आँखों और मस्तिष्क के लिए लाभकारी हैं, साथ ही संक्रमण से बचाव होता है।' },
-  { id: 3, icon: '☀️', cat: 'Yoga & Mind', en: 'Surya Namaskar (Sun Salutation)', hi: 'सूर्य नमस्कार करना', sciEn: '12 dynamic yoga postures synchronized with breath boost cardiovascular health, flexibility, vitamin D synthesis, and circadian rhythm.', sciHi: '12 योगासनों का यह क्रम हृदय स्वास्थ्य, लचीलापन, विटामिन-D और शरीर की जैविक घड़ी (Circadian Rhythm) को संतुलित करता है।' },
-  { id: 4, icon: '🏺', cat: 'Health & Diet', en: 'Drinking Water from Copper Vessel', hi: 'तांबे के बर्तन में पानी पीना', sciEn: 'Oligodynamic effect of copper ions destroys harmful bacteria like E. coli, boosts immunity, and aids digestion.', sciHi: 'तांबे के सूक्ष्म कण पानी के हानिकारक बैक्टीरिया को नष्ट करते हैं, पाचन सुधारते हैं और रोग प्रतिरोधक क्षमता बढ़ाते हैं।' },
-  { id: 5, icon: '🦶', cat: 'Social & Nature', en: 'Touching Elders’ Feet (Charan Sparsh)', hi: 'बड़ों के चरण स्पर्श करना', sciEn: 'Forward bending increases blood circulation to the brain and creates a positive bio-electric neural circuit of humility and calm.', sciHi: 'आगे झुकने से मस्तिष्क में रक्त संचार बढ़ता है और विनम्रता से तनाव कम करने वाले न्यूरो-हार्मोन सक्रिय होते हैं।' },
-  { id: 6, icon: '🔔', cat: 'Daily Rituals', en: 'Ringing Temple Bells', hi: 'मंदिर की घंटी बजाना', sciEn: 'Sharp bell resonance lasting 7+ seconds synchronizes left and right brain hemispheres and clears distracting thoughts.', sciHi: 'घंटी की 7 सेकंड तक गूंजने वाली ध्वनि मस्तिष्क के दाएं और बाएं हिस्सों में संतुलन बनाती है और एकाग्रता लाती है।' },
-  { id: 7, icon: '🌱', cat: 'Health & Diet', en: 'Worshipping & Consuming Tulsi', hi: 'तुलसी पूजन और सेवन', sciEn: 'Tulsi releases high oxygen/ozone, acts as a potent adaptogen, lowers stress cortisol, and fights respiratory microbes.', sciHi: 'तुलसी वातावरण को शुद्ध करती है और एक प्राकृतिक एंटी-बैक्टीरियल व तनाव कम करने वाली औषधि है।' },
-  { id: 8, icon: '🍽️', cat: 'Health & Diet', en: 'Sitting on the Floor to Eat (Sukhasana)', hi: 'जमीन पर बैठकर भोजन करना', sciEn: 'Cross-legged posture flexes abdominal muscles, improves blood flow to the stomach, and prevents overeating.', sciHi: 'सुखासन में बैठने से पाचन तंत्र में रक्त प्रवाह बढ़ता है और पेट भरने का संकेत मस्तिष्क को समय पर मिलता है।' },
-{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
-{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
-{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
-{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
-{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
-{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
-{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
-{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
-{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
-{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
-{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
-{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
-{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
-{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
-{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
-{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
-{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
-{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
-{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
-{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
-{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
-{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
-];
-const QUIZ_QUESTIONS = [
-{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
-{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
-{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy',{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
-{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
-{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
-{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
-{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
-{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
-{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
-{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
-{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
-{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
-{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
-{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
-{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
-{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
-{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
-{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
-{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
-{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
-{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
-{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
-{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
-{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
-];
-const QUIZ_QUESTIONS = [
-{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
-{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
-{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy',{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
-{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
-{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
-{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
-{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
-{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
-{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
-{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
-{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
-{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
-{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
-{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
-{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
-{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
-{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
-{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
-{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
-{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
-{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
-{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
-{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
-{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
-];
-const QUIZ_QUESTIONS = [
-{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
-{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
-{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy',{ id: 9, icon: '🖐️', cat: 'Health & Diet', en: 'Eating Food with Hands', hi: 'हाथों से भोजन करना', sciEn: 'Nerve endings in fingertips signal the brain about food temperature and texture, triggering digestive enzyme secretion.', sciHi: 'उंगलियों की नसें भोजन के तापमान और स्पर्श की सूचना मस्तिष्क को देती हैं, जिससे पाचक रस सक्रिय होते हैं।' },
-{ id: 10, icon: '🌙', cat: 'Health & Diet', en: 'Periodic Fasting (Ekadashi Upvas)', hi: 'एकादशी उपवास रखना', sciEn: 'Triggers cellular autophagy (self-cleansing of damaged cells), rests the digestive tract, and improves insulin sensitivity.', sciHi: 'उपवास से शरीर में ऑटोफैगी (कोशिकाओं की सफाई) शुरू होती है, पाचन तंत्र को आराम मिलता है और मेटाबॉलिज्म सुधरता है।' },
-{ id: 11, icon: '🌅', cat: 'Daily Rituals', en: 'Offering Water to Sun (Surya Arghya)', hi: 'सूर्य को अर्घ्य देना', sciEn: 'Morning sunlight refracting through falling water delivers beneficial spectrum rays to eyes and skin, regulating melatonin.', sciHi: 'जल की धार से छनकर आने वाली सुबह की सूर्य किरणें आँखों और त्वचा को लाभ पहुंचाती हैं और नींद का चक्र सुधारती हैं।' },
-{ id: 12, icon: '👂', cat: 'Health & Diet', en: 'Ear Piercing (Karnavedha)', hi: 'कर्णवेध (कान छिदवाना)', sciEn: 'Stimulates key meridian points in the earlobe linked to brain development, vision, and respiratory health.', sciHi: 'कान की निचली परत में एक्यूप्रेशर बिंदु होते हैं जो मस्तिष्क के विकास और श्वसन तंत्र से जुड़े हैं।' },
-{ id: 13, icon: '🪔', cat: 'Daily Rituals', en: 'Lighting a Ghee Diya', hi: 'घी का दीपक जलाना', sciEn: 'Burning pure cow ghee produces negative ions that neutralize airborne pollutants and create a calming electromagnetic field.', sciHi: 'शुद्ध घी का दीपक वातावरण में नकारात्मक आयन छोड़ता है जो हवा के जीवाणुओं को कम कर मन को शांत करता है।' },
-{ id: 14, icon: '🕉️', cat: 'Yoga & Mind', en: 'Chanting Om (AUM)', hi: 'ॐ का उच्चारण करना', sciEn: '432 Hz vibrational resonance stimulates the vagus nerve, slows heart rate, and calms the amygdala (fear center).', sciHi: 'ॐ के कंपन से वेगस नर्व सक्रिय होती है, हृदय गति संतुलित होती है और मानसिक तनाव तुरंत घटता है।' },
-{ id: 15, icon: '🌿', cat: 'Health & Diet', en: 'Turmeric (Haldi) in Daily Cooking', hi: 'भोजन में हल्दी का उपयोग', sciEn: 'Curcumin in turmeric is a powerful anti-inflammatory and antioxidant compound that boosts brain BDNF and immunity.', sciHi: 'हल्दी में मौजूद करक्यूमिन शरीर की सूजन कम करता है और रोग प्रतिरोधक शक्ति को मजबूत बनाता है।' },
-{ id: 16, icon: '👣', cat: 'Social & Nature', en: 'Walking Barefoot on Grass', hi: 'सुबह हरी घास पर नंगे पैर चलना', sciEn: 'Earthing transfers free electrons from the soil into the body, reducing free radicals, eye strain, and inflammation.', sciHi: 'पृथ्वी के संपर्क (Earthing) से शरीर में मुक्त इलेक्ट्रॉन प्रवेश करते हैं, जिससे आंखों की रोशनी और तनाव में सुधार होता है।' },
-{ id: 17, icon: '🧭', cat: 'Daily Rituals', en: 'Sleeping with Head Towards South', hi: 'दक्षिण दिशा में सिर करके सोना', sciEn: 'Aligns human body polarity with Earth’s magnetic field, preventing iron accumulation pressure in the brain and aiding deep sleep.', sciHi: 'पृथ्वी के चुंबकीय क्षेत्र के अनुकूल सोने से रक्तचाप सामान्य रहता है और गहरी नींद आती है।' },
-{ id: 18, icon: '🌳', cat: 'Social & Nature', en: 'Protecting Peepal & Banyan Trees', hi: 'पीपल और बरगद के वृक्षों का संरक्षण', sciEn: 'Peepal releases oxygen for extended hours and supports rich urban biodiversity and micro-climate cooling.', sciHi: 'पीपल का वृक्ष अधिक समय तक ऑक्सीजन देता है और पर्यावरण को ठंडा व शुद्ध रखने में सहायक है।' },
-{ id: 19, icon: '💍', cat: 'Health & Diet', en: 'Wearing Silver Toe Rings (Bichiya)', hi: 'पैरों में चांदी की बिछिया पहनना', sciEn: 'Presses a specific nerve in the second toe connected to reproductive health and absorbs polar energy from the earth.', sciHi: 'पैर की दूसरी उंगली की नस गर्भाशय और रक्त संचार से जुड़ी होती है, जिसे चांदी संतुलित रखती है।' },
-{ id: 20, icon: '🌺', cat: 'Health & Diet', en: 'Applying Henna (Mehendi)', hi: 'हाथों-पैरों में मेहंदी लगाना', sciEn: 'Natural lawsone in henna acts as a natural coolant for nerve endings during stressful occasions and prevents fungal infections.', sciHi: 'मेहंदी की शीतल तासीर तनाव के समय नसों को ठंडक देती है और त्वचा को संक्रमण से बचाती है।' },
-{ id: 21, icon: '🧘', cat: 'Yoga & Mind', en: 'Pranayama & Breath Control', hi: 'प्राणायाम और श्वास अभ्यास', sciEn: 'Increases lung vital capacity, balances sympathetic and parasympathetic nervous systems, and boosts oxygen saturation.', sciHi: 'प्राणायाम फेफड़ों की क्षमता बढ़ाता है और तंत्रिका तंत्र को शांत कर शरीर में ऑक्सीजन का स्तर सुधारता है।' },
-{ id: 22, icon: '🔥', cat: 'Social & Nature', en: 'Performing Yajna / Agnihotra', hi: 'यज्ञ और अग्निहोत्र करना', sciEn: 'Vaporized medicinal herbs and ghee release aldehydes and antimicrobial fumes that purify indoor air.', sciHi: 'औषधीय जड़ी-बूटियों और घी की आहुति से निकलने वाला धुआं वायुमंडल के हानिकारक जीवाणुओं को नष्ट करता है।' },
-{ id: 23, icon: '🎨', cat: 'Daily Rituals', en: 'Drawing Rangoli at Doorstep', hi: 'द्वार पर रंगोली बनाना', sciEn: 'Geometric symmetry stimulates visual cortex calmness, while rice-flour rangoli feeds ants and small insects.', sciHi: 'ज्यामितीय आकृतियां मन को प्रसन्न करती हैं और चावल के आटे की रंगोली चींटियों व छोटे जीवों का भोजन बनती है।' },
-{ id: 24, icon: '🥤', cat: 'Health & Diet', en: 'Ending Meals with Sweet (Gud/Jaggery)', hi: 'भोजन के अंत में गुड़ खाना', sciEn: 'Jaggery activates digestive enzymes, supplies iron and magnesium, and balances post-meal acidity.', sciHi: 'गुड़ पाचक एंजाइमों को सक्रिय करता है, एसिडिटी रोकता है और शरीर को आयरन प्रदान करता है।' },
-{ id: 25, icon: '📿', cat: 'Yoga & Mind', en: 'Japa Meditation with Rudraksha Mala', hi: 'रुद्राक्ष माला से जप ध्यान', sciEn: '108 beads pace breathing to ~6 breaths per minute (resonant frequency), while Rudraksha dielectric properties stabilize pulse.', sciHi: '108 मनकों के साथ जप करने से श्वास की गति संतुलित होती है और रुद्राक्ष हृदय गति को स्थिर रखता है।' },
-{ id: 26, icon: '🌿', cat: 'Health & Diet', en: 'Chewing Neem & Twigs (Datun)', hi: 'नीम की दातुन करना', sciEn: 'Natural antimicrobial alkaloids prevent plaque, strengthen gums, and stimulate salivary glands.', sciHi: 'नीम के प्राकृतिक तत्व मसूड़ों को मजबूत करते हैं, दांतों के कीटाणु नष्ट करते हैं और लार ग्रंथियों को सक्रिय करते हैं।' },
-{ id: 27, icon: '🍋', cat: 'Social & Nature', en: 'Hanging Lemon & Chillies (Nimbu-Mirchi)', hi: 'द्वार पर नींबू-मिर्च लटकाना', sciEn: 'Citric acid and capsaicin aromas act as natural insect repellents keeping flies and mosquitoes away from entrances.', sciHi: 'नींबू और मिर्च की तीव्र गंध प्राकृतिक कीटनाशक की तरह काम करती है और मक्खी-मच्छरों को दूर रखती है।' },
-{ id: 28, icon: '🎵', cat: 'Yoga & Mind', en: 'Listening to Indian Classical Ragas', hi: 'शास्त्रीय राग और संगीत सुनना', sciEn: 'Specific ragas modulate brainwave frequencies (alpha/theta states), reducing anxiety and regulating blood pressure.', sciHi: 'भारतीय शास्त्रीय राग मस्तिष्क की तरंगों को शांत करते हैं और रक्तचाप को नियंत्रित रखने में सहायक हैं।' },
-{ id: 29, icon: '🥥', cat: 'Health & Diet', en: 'Oil Pulling (Gandusha) & Abhyanga', hi: 'तेल मालिश (अभ्यंग) और गंडूष', sciEn: 'Sesame/coconut oil massage boosts lymphatic drainage and skin barrier health; oil pulling reduces oral bacteria.', sciHi: 'तिल या नारियल तेल की मालिश से रक्त संचार और त्वचा स्वस्थ रहती है, तथा कुल्ला करने से मुंह के बैक्टीरिया कम होते हैं।' },
-{ id: 30, icon: '🐚', cat: 'Daily Rituals', en: 'Blowing the Conch (Shankhnaad)', hi: 'शंखनाद करना', sciEn: 'Deep diaphragmatic exhalation strengthens respiratory muscles, thyroid region, and emits acoustic waves that sanitize surroundings.', sciHi: 'शंख बजाने से फेफड़ों और गले की मांसपेशियों का व्यायाम होता है और इसकी ध्वनि तरंगें वातावरण में सकारात्मक ऊर्जा लाती हैं।' }
-];
-const QUIZ_QUESTIONS = [
-{ q: 'Why is water stored in a copper vessel overnight?', opts: ['Increases sugar', 'Oligodynamic antibacterial effect', 'Freezes water', 'Adds caffeine'], ans: 1 },
-{ q: 'Which nerve is stimulated by chanting Om (AUM)?', opts: ['Sciatic nerve', 'Vagus nerve', 'Optic nerve', 'Radial nerve'], ans: 1 },
-{ q: 'What biological process is triggered by periodic fasting (Ekadashi)?', opts: ['Autophagy','Photosynthesis', 'Mitosis arrest', 'Dehydration'], ans: 0 },
-  { q: 'Why do we sit cross-legged (Sukhasana) while eating?', opts: ['To sleep faster', 'Improves stomach blood flow & digestion', 'Increases height', 'Blocks blood flow'], ans: 1 },
-  { q: 'Which compound in turmeric provides strong anti-inflammatory benefits?', opts: ['Caffeine', 'Curcumin', 'Nicotine', 'Glucose'], ans: 1 }
-];
-
-let currentLang = LANGUAGES[0];
-let bookmarks = JSON.parse(localStorage.getItem('ssc_bookmarks') || '[]');
-let selectedPractice = null;
-let quizIdx = 0, quizScore = 0;
-let breathTimer = null, breathState = 0;
-
-function init() {
-  const langBar = document.getElementById('langBar');
-  LANGUAGES.forEach(l => {
-    const btn = document.createElement('button');
-    btn.className = 'lang-btn' + (l.code === currentLang.code ? ' active' : '');
-    btn.textContent = l.name;
-    btn.onclick = () => setLanguage(l, btn);
-    langBar.appendChild(btn);
-  });
-  renderPractices();
-  renderQuiz();
-  renderRoutine();
-  renderExtras();
-}
-
-function setLanguage(lang, btn) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('ui-title').textContent = lang.title;
-  document.getElementById('ui-hero-title').textContent = lang.hero;
-  document.getElementById('ui-hero-sub').textContent = lang.sub;
-  renderPractices();
-}
-
-function showTab(tabId, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('sec-' + tabId).classList.add('active');
-  if (btn) {
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-}
-
-function toggleBookmark(id, e) {
-  e.stopPropagation();
-  if (bookmarks.includes(id)) bookmarks = bookmarks.filter(x => x !== id);
-  else bookmarks.push(id);
-  localStorage.setItem('ssc_bookmarks', JSON.stringify(bookmarks));
-  renderPractices();
-}
-
-function renderPractices() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  const cat = document.getElementById('catFilter').value;
-  const grid = document.getElementById('practicesGrid');
-  grid.innerHTML = '';
-
-  const filtered = PRACTICES.filter(p => {
-    const matchText = p.en.toLowerCase().includes(q) || p.hi.includes(q) || p.sciEn.toLowerCase().includes(q);
-    const matchCat = cat === 'All' ? true : (cat === 'Saved' ? bookmarks.includes(p.id) : p.cat === cat);
-    return matchText && matchCat;
-  });
-
-  filtered.forEach(p => {
-    const title = currentLang.code === 'hi' ? p.hi : p.en;
-    const sci = currentLang.code === 'hi' ? p.sciHi : p.sciEn;
-    const isFav = bookmarks.includes(p.id);
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="card-banner">
-        ${p.icon}
-        <button class="fav-btn" onclick="toggleBookmark(${p.id}, event)">${isFav ? '❤️' : '🤍'}</button>
-      </div>
-      <div class="card-body">
-        <div>
-          <span class="card-cat">${p.cat}</span>
-          <h3>${p.id}. ${title}</h3>
-          <p>${sci.substring(0, 85)}...</p>
+  <main>
+    <!-- 1. 30 PRACTICES SECTION -->
+    <section id="sec-practices" class="section-panel active">
+      <div class="controls-bar">
+        <div class="filter-group" id="categoryFilters">
+          <button class="filter-btn active" data-cat="All">All Categories (30)</button>
+          <button class="filter-btn" data-cat="Daily">Daily Rituals</button>
+          <button class="filter-btn" data-cat="Health">Health & Diet</button>
+          <button class="filter-btn" data-cat="Yoga">Yoga & Mind</button>
+          <button class="filter-btn" data-cat="Social">Social & Nature</button>
+          <button class="filter-btn" data-cat="Bookmarks">★ Saved</button>
         </div>
-        <button class="btn-maroon" onclick="openModal(${p.id})">${currentLang.know}</button>
+        <input type="text" class="search-box" id="searchInput" placeholder="Search practice (e.g., Tilak, Surya Namaskar)..." />
       </div>
-    `;
-    grid.appendChild(card);
-  });
-}
+      <div class="grid" id="practicesGrid"></div>
+    </section>
 
-function openModal(id) {
-  selectedPractice = PRACTICES.find(p => p.id === id);
-  const title = currentLang.code === 'hi' ? selectedPractice.hi : selectedPractice.en;
-  const sci = currentLang.code === 'hi' ? selectedPractice.sciHi : selectedPractice.sciEn;
-  document.getElementById('modalIcon').textContent = selectedPractice.icon;
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalCat').textContent = selectedPractice.cat;
-  document.getElementById('modalDesc').textContent = `${selectedPractice.en} (${selectedPractice.hi})`;
-  document.getElementById('modalScience').textContent = sci;
-  document.getElementById('detailModal').classList.add('open');
-}
-
-function closeModal() {
-  window.speechSynthesis.cancel();
-  document.getElementById('detailModal').classList.remove('open');
-}
-
-function speakCurrent() {
-  if (!selectedPractice) return;
-  window.speechSynthesis.cancel();
-  const text = currentLang.code === 'hi'
-    ? `${selectedPractice.hi}. वैज्ञानिक लाभ: ${selectedPractice.sciHi}`
-    : `${selectedPractice.en}. Scientific benefit: ${selectedPractice.sciEn}`;
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = currentLang.tts;
-  window.speechSynthesis.speak(utter);
-}
-
-function openVideoSearch() {
-  if (!selectedPractice) return;
-  const query = encodeURIComponent(`Scientific benefits of ${selectedPractice.en} Indian tradition`);
-  window.open(`https://youtube.com{query}`, '_blank');
-}
-
-function renderQuiz() {
-  const area = document.getElementById('quizArea');
-  if (quizIdx >= QUIZ_QUESTIONS.length) {
-    area.innerHTML = `
-      <h3>🎉 Quiz Completed! Score: ${quizScore} / ${QUIZ_QUESTIONS.length}</h3>
-      <div class="cert-box">
-        <h2>🏆 Certificate of Appreciation</h2>
-        <p>Awarded by <strong>Sanatan Science Club</strong></p>
-        <p style="margin:12px 0; font-size:1.1rem;">For demonstrating outstanding knowledge of Scientific Indian Traditions!</p>
-        <p>Score: <strong>${quizScore}/${QUIZ_QUESTIONS.length}</strong> | Date: ${new Date().toLocaleDateString()}</p>
+    <!-- 2. QUIZ & CERTIFICATE SECTION -->
+    <section id="sec-quiz" class="section-panel">
+      <div class="section-header">
+        <h2>🏆 Sanatan Science Quiz & Certificate</h2>
+        <p>Test your scientific heritage knowledge and generate your official certificate!</p>
       </div>
-      <div class="action-row">
-        <button class="btn-maroon" style="max-width:180px;" onclick="window.print()">🖨️ Print Certificate</button>
-        <button class="btn-maroon" style="max-width:180px;" onclick="quizIdx=0;quizScore=0;renderQuiz()">🔄 Retake Quiz</button>
+      <div class="box-card" id="quizContainer"></div>
+    </section>
+
+    <!-- 3. DAILY ROUTINE PLANNER -->
+    <section id="sec-routine" class="section-panel">
+      <div class="section-header">
+        <h2>📅 Daily Routine Cultural Planner</h2>
+        <p>Select practices to build and download your personal Dinacharya schedule.</p>
       </div>
-    `;
-    return;
-  }
-  const item = QUIZ_QUESTIONS[quizIdx];
-  area.innerHTML = `<p><strong>Question ${quizIdx + 1} of ${QUIZ_QUESTIONS.length}:</strong> ${item.q}</p>` +
-    item.opts.map((opt, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${opt}</button>`).join('');
-}
+      <div class="box-card">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;">
+          <button class="btn-more" style="max-width:220px;" onclick="downloadRoutine()">📥 Download Routine (.txt)</button>
+          <button class="btn-audio" onclick="window.print()">🖨️ Print Schedule</button>
+        </div>
+        <div id="routineList" class="grid"></div>
+      </div>
+    </section>
 
-function answerQuiz(i) {
-  if (i === QUIZ_QUESTIONS[quizIdx].ans) quizScore++;
-  quizIdx++;
-  renderQuiz();
-}
+    <!-- 4. KIDS & FESTIVALS SECTION (FIXED & FULLY WORKING) -->
+    <section id="sec-kids" class="section-panel">
+      <div class="section-header">
+        <h2>🪔 Indian Festivals Science & Kids Corner</h2>
+        <p>Discover the science behind Indian festivals and solve the interactive Junior Quiz!</p>
+      </div>
+      <div class="grid" id="festivalsGrid" style="margin-bottom:24px;"></div>
+      <div class="box-card" id="juniorQuizArea"></div>
+    </section>
 
-function renderRoutine() {
-  const box = document.getElementById('routineChecklist');
-  box.innerHTML = PRACTICES.slice(0, 12).map(p => `
-    <label style="background:#fff9ef; padding:10px; border:1px solid #e6cfa7; border-radius:8px; display:flex; gap:8px; align-items:center;">
-      <input type="checkbox" checked> <span>${p.icon} ${p.en}</span>
-    </label>
-  `).join('');
-}
+    <!-- 5. AYURVEDA & RISHIS SECTION -->
+    <section id="sec-ayurveda" class="section-panel">
+      <div class="section-header">
+        <h2>🌿 Ayurvedic Ritucharya & Ancient Indian Rishis</h2>
+        <p>Seasonal diet wisdom and pioneers of ancient Indian science.</p>
+      </div>
+      <div class="grid" id="ayurvedaGrid"></div>
+    </section>
 
-function renderExtras() {
-  const fests = [
-    { icon: '🪔', name: 'Diwali (Ghee Lamps)', sci: 'Post-monsoon insects are eliminated by lighting thousands of oil/ghee lamps and lime-washing homes.' },
-    { icon: '🎨', name: 'Holi (Natural Colors)', sci: 'Spring season change triggers viral lethargy; herbal powders (turmeric, neem, palash) cleanse skin and uplift mood.' },
-    { icon: '🪁', name: 'Makar Sankranti (Kite Flying)', sci: 'Exposes the body to winter morning sunlight for essential Vitamin D synthesis alongside sesame-jaggery warmth.' }
-  ];
-  document.getElementById('festivalsGrid').innerHTML = fests.map(f => `
-    <div class="card"><div class="card-banner">${f.icon}</div><div class="card-body"><h3>${f.name}</h3><p>${f.sci}</p></div></div>
-  `).join('');
+    <!-- 6. PRANAYAMA TIMER SECTION -->
+    <section id="sec-pranayama" class="section-panel">
+      <div class="section-header">
+        <h2>🧘 Interactive Pranayama Breathing Timer</h2>
+        <p>Follow the 4-4-4 rhythmic breathing guide to calm your nervous system.</p>
+      </div>
+      <div class="box-card" style="text-align:center;">
+        <div class="breath-circle" id="breathCircle">Ready</div>
+        <p id="breathInstruction" style="font-size:1.1rem; font-weight:700; margin-bottom:14px;">Click Start to begin guided breathing</p>
+        <button class="btn-more" style="max-width:160px;" onclick="startPranayama()">▶ Start Timer</button>
+        <button class="btn-audio" onclick="stopPranayama()">⏹ Stop</button>
+      </div>
+    </section>
 
-  document.getElementById('juniorQuizArea').innerHTML = `
-    <p><strong>Kids Question:</strong> Which plant gives lots of oxygen and is worshipped in Indian courtyards?</p>
-    <button class="quiz-opt" onclick="alert('Correct! 🌟 Tulsi is a super medicinal plant!')">🌿 Tulsi (Holy Basil)</button>
-    <button class="quiz-opt" onclick="alert('Try again! Hint: It has green medicinal leaves.')">🌵 Cactus</button>
-  `;
+    <!-- 7. JOIN CLUB / MEMBERSHIP CARD -->
+    <section id="sec-join" class="section-panel">
+      <div class="section-header">
+        <h2>🛡️ Sanatan Science Club Membership Card</h2>
+        <p>Generate and print your personalized Digital Identity Card.</p>
+      </div>
+      <div class="box-card" style="text-align:center;">
+        <input type="text" id="memberNameInput" placeholder="Enter your full name (e.g., Aarav Sharma)" />
+        <input type="text" id="memberCityInput" placeholder="Enter your city (e.g., Nagpur)" />
+        <br />
+        <button class="btn-more" style="max-width:240px; margin-top:8px;" onclick="generateMemberCard()">Generate Membership Card</button>
+        <div id="memberCardOutput"></div>
+      </div>
+    </section>
+  </main>
 
-  const ritu = [
-    { icon: '❄️', name: 'Shishira & Hemanta (Winter)', sci: 'Strong digestive fire: include sesame (til), jaggery, ghee, nuts, and warm spices.' },
-    { icon: '☀️', name: 'Grishma (Summer)', sci: 'Cooling hydration: buttermilk (chaas), bael sharbat, coconut water, and light meals.' },
-    { icon: '🌧️', name: 'Varsha (Monsoon)', sci: 'Boost immunity: ginger, turmeric, black pepper, boiled water, and light warm soups.' }
-  ];
-  document.getElementById('rituGrid').innerHTML = ritu.map(r => `
-    <div class="card"><div class="card-banner">${r.icon}</div><div class="card-body"><h3>${r.name}</h3><p>${r.sci}</p></div></div>
-  `).join('');
+  <!-- Practice Detail Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal()">✕</button>
+      <h2 id="modalTitle" style="color:#9a3412; margin-bottom:6px;"></h2>
+      <p id="modalNative" style="color:#b45309; font-weight:700; margin-bottom:12px;"></p>
+      <p id="modalScience" style="line-height:1.6; color:#1f2937; margin-bottom:16px;"></p>
+      <button class="btn-audio" id="modalAudioBtn">🔊 Listen Explanation</button>
+    </div>
+  </div>
 
-  const rishis = [
-    { icon: '🔭', name: 'Aryabhata (476 CE)', sci: 'Calculated Pi accurately, explained solar/lunar eclipses scientifically, and Earth’s axial rotation.' },
-    { icon: '🩺', name: 'Acharya Sushruta', sci: 'Father of Surgery; documented 300+ surgical procedures and 120+ instruments in Sushruta Samhita.' },
-    { icon: '🌿', name: 'Acharya Charaka', sci: 'Pioneer of Ayurveda; authored Charaka Samhita focusing on preventive medicine, immunity, and digestion.' }
-  ];
-  document.getElementById('rishisGrid').innerHTML = rishis.map(r => `
-    <div class="card"><div class="card-banner">${r.icon}</div><div class="card-body"><h3>${r.name}</h3><p>${r.sci}</p></div></div>
-  `).join('');
-}
+  <footer>
+    ॐ Sanatan Science Club • Culture • Health • Harmony <br />
+    || Vasudhaiva Kutumbakam || – The World is One Family
+  </footer>
 
-function toggleBreathing() {
-  const circle = document.getElementById('breathCircle');
-  const btn = document.getElementById('breathBtn');
-  if (breathTimer) {
-    clearInterval(breathTimer);
-    breathTimer = null;
-    circle.style.transform = 'scale(1)';
-    circle.textContent = 'Ready';
-    btn.textContent = 'Start Breathing';
-    return;
-  }
-  btn.textContent = 'Stop';
-  const phases = [
-    { text: 'Inhale (4s)', scale: 1.35 },
-    { text: 'Hold (4s)', scale: 1.35 },
-    { text: 'Exhale (4s)', scale: 0.95 },
-    { text: 'Hold (4s)', scale: 0.95 }
-  ];
-  const step = () => {
-    const p = phases[breathState % 4];
-    circle.textContent = p.text;
-    circle.style.transform = `scale(${p.scale})`;
-    breathState++;
-  };
-  step();
-  breathTimer = setInterval(step, 4000);
-}
+  <script>
+    // 10 Languages UI Translations
+    const uiTranslations = {
+      en: {
+        heroTitle: "Ancient Indian Wisdom Meets Modern Science",
+        heroSubtitle: "Explore the scientific, physiological, and psychological benefits behind 30 timeless Sanatan traditions across 10 Indian languages.",
+        tabPractices: "30 Practices", tabQuiz: "Quiz & Certificate", tabRoutine: "Daily Routine",
+        tabKids: "Kids & Festivals", tabAyurveda: "Ayurveda & Rishis", tabPranayama: "Pranayama Timer", tabJoin: "Join Club",
+        knowMore: "Know More →", listen: "🔊 Listen"
+      },
+      hi: {
+        heroTitle: "प्राचीन भारतीय ज्ञान और आधुनिक विज्ञान का संगम",
+        heroSubtitle: "10 भारतीय भाषाओं में 30 कालातीत सनातन परंपराओं के पीछे छिपे वैज्ञानिक और स्वास्थ्य लाभों को जानें।",
+        tabPractices: "30 प्रथाएं", tabQuiz: "क्विज़ और सर्टिफिकेट", tabRoutine: "दैनिक दिनचर्या",
+        tabKids: "त्योहार और बाल मंच", tabAyurveda: "आयुर्वेद और ऋषि", tabPranayama: "प्राणायाम टाइमर", tabJoin: "सदस्य बनें",
+        knowMore: "विस्तार से जानें →", listen: "🔊 सुनें"
+      },
+      ta: {
+        heroTitle: "பண்டைய இந்திய ஞானமும் நவீன அறிவியலும்",
+        heroSubtitle: "10 இந்திய மொழிகளில் 30 சனாதன பாரம்பரியங்களின் அறிவியல் நன்மைகளை அறிந்து கொள்ளுங்கள்.",
+        tabPractices: "30 பழக்கங்கள்", tabQuiz: "வினாடி வினா", tabRoutine: "தினசரி வழக்கம்",
+        tabKids: "பண்டிகைகள் & குழந்தைகள்", tabAyurveda: "ஆயுர்வேதம் & ரிஷிகள்", tabPranayama: "பிராணாயாமம்", tabJoin: "இணையுங்கள்",
+        knowMore: "மேலும் அறிக →", listen: "🔊 கேளுங்கள்"
+      },
+      te: {
+        heroTitle: "ప్రాచీన భారతీయ జ్ఞానం మరియు ఆధునిక విజ్ఞానం",
+        heroSubtitle: "10 భారతీయ భాషలలో 30 సనాతన సంప్రదాయాల వెనుక ఉన్న శాస్త్రీయ ప్రయోజనాలను తెలుసుకోండి.",
+        tabPractices: "30 ఆచారాలు", tabQuiz: "క్విజ్ & సర్టిఫికెట్", tabRoutine: "దినచర్య",
+        tabKids: "పండుగలు & పిల్లలు", tabAyurveda: "ఆయుర్వేదం & ఋషులు", tabPranayama: "ప్రాణాయామ టైమర్", tabJoin: "చేరండి",
+        knowMore: "మరిన్ని వివరాలు →", listen: "🔊 వినండి"
+      },
+      kn: {
+        heroTitle: "ಪ್ರಾಚೀನ ಭಾರತೀಯ ಜ್ಞಾನ ಮತ್ತು ಆಧುನಿಕ ವಿಜ್ಞಾನ",
+        heroSubtitle: "10 ಭಾರತೀಯ ಭಾಷೆಗಳಲ್ಲಿ 30 ಸನಾತನ ಸಂಪ್ರದಾಯಗಳ ವೈಜ್ಞಾನಿಕ ಪ್ರಯೋಜನಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",
+        tabPractices: "30 ಆಚರಣೆಗಳು", tabQuiz: "ರಸಪ್ರಶ್ನೆ", tabRoutine: "ದಿನಚರಿ",
+        tabKids: "ಹಬ್ಬಗಳು ಮತ್ತು ಮಕ್ಕಳು", tabAyurveda: "ಆಯುರ್ವೇದ ಮತ್ತು ಋಷಿಗಳು", tabPranayama: "ಪ್ರಾಣಾಯಾಮ", tabJoin: "ಸೇರಿಕೊಳ್ಳಿ",
+        knowMore: "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ →", listen: "🔊 ಕೇಳಿ"
+      },
+      sa: {
+        heroTitle: "प्राचीनभारतीयज्ञानं आधुनिकविज्ञानं च",
+        heroSubtitle: "दशसु भारतीयभाषासु त्रिंशत् सनातनपरम्पराणां वैज्ञानिकलाभान् जानन्तु।",
+        tabPractices: "३० परम्पराः", tabQuiz: "प्रश्नोत्तरी", tabRoutine: "दिनचर्या",
+        tabKids: "उत्सवाः बालाः च", tabAyurveda: "आयुर्वेदः ऋषयः च", tabPranayama: "प्राणायामः", tabJoin: "सदस्यता",
+        knowMore: "अधिकं जानन्तु →", listen: "🔊 शृण्वन्तु"
+      },
+      bn: {
+        heroTitle: "প্রাচীন ভারতীয় জ্ঞান ও আধুনিক বিজ্ঞানের মিলন",
+        heroSubtitle: "১০টি ভারতীয় ভাষায় ৩০টি সনাতন ঐতিহ্যের বৈজ্ঞানিক উপকারিতা জানুন।",
+        tabPractices: "৩০টি অভ্যাস", tabQuiz: "কুইজ ও সার্টিফিকেট", tabRoutine: "দৈনন্দিন রুটিন",
+        tabKids: "উৎসব ও শিশু কর্নার", tabAyurveda: "আয়ুর্वेद ও ঋষি", tabPranayama: "প্রাণায়াম টাইমার", tabJoin: "যোগ দিন",
+        knowMore: "আরও জানুন →", listen: "🔊 শুনুন"
+      },
+      mr: {
+        heroTitle: "प्राचीन भारतीय ज्ञान आणि आधुनिक विज्ञान",
+        heroSubtitle: "१० भारतीय भाषांमध्ये ३० सनातन परंपरांमागील वैज्ञानिक फायदे जाणून घ्या.",
+        tabPractices: "३० परंपरा", tabQuiz: "क्विझ आणि प्रमाणपत्र", tabRoutine: "दैनंदिन दिनचर्या",
+        tabKids: "सण आणि बाल विभाग", tabAyurveda: "आयुर्वेद आणि ऋषी", tabPranayama: "प्राणायाम टाइमर", tabJoin: "सदस्य व्हा",
+        knowMore: "अधिक जाणून घ्या →", listen: "🔊 ऐका"
+      },
+      gu: {
+        heroTitle: "પ્રાચીન ભારતીય જ્ઞાન અને આધુનિક વિજ્ઞાન",
+        heroSubtitle: "૧૦ ભારતીય ભાષાઓમાં ૩૦ સનાતન પરંપરાઓ પાછળના વૈજ્ઞાનિક ફાયદાઓ જાણો.",
+        tabPractices: "૩૦ પરંપરાઓ", tabQuiz: "ક્વિઝ અને પ્રમાણપત્ર", tabRoutine: "દૈનિક દિનચર્યા",
+        tabKids: "તહેવારો અને બાળકો", tabAyurveda: "આયુર્વેદ અને ઋષિઓ", tabPranayama: "પ્રાણાયામ ટાઈમર", tabJoin: "જોડાઓ",
+        knowMore: "વધુ જાણો →", listen: "🔊 સાંભળો"
+      },
+      ml: {
+        heroTitle: "പുരാതന ഭാരതീയ ജ്ഞാനവും ആധുനിക ശാസ്ത്രവും",
+        heroSubtitle: "10 ഇന്ത്യൻ ഭാഷകളിലായി 30 സനാതന ആചാരങ്ങളുടെ ശാസ്ത്രീയ ഗുണങ്ങൾ അറിയുക.",
+        tabPractices: "30 ആചാരങ്ങൾ", tabQuiz: "ക്വിസ് & സർട്ടിഫിക്കറ്റ്", tabRoutine: "ദിനചര്യ",
+        tabKids: "ഉത്സവങ്ങളും കുട്ടികളും", tabAyurveda: "ആയുർവേദവും ഋഷിമാരും", tabPranayama: "പ്രാണായാമം", tabJoin: "അംഗമാകുക",
+        knowMore: "കൂടുതൽ അറിയുക →", listen: "🔊 കേൾക്കുക"
+      }
+    };
 
-function generateMemberCard() {
-  const name = document.getElementById('memberNameInput').value.trim() || 'Sanatan Explorer';
-Use code with caution.
-const idNum = 'SSC-' + Math.floor(100000 + Math.random() * 900000);
-document.getElementById('memberCardDisplay').innerHTML = `
+    const langVoiceMap = {
+      en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN',
+      sa: 'hi-IN', bn: 'bn-IN', mr: 'mr-IN', gu: 'gu-IN', ml: 'ml-IN'
+    };
 
-ॐ
-SANATAN SCIENCE CLUB
-OFFICIAL MEMBER PASS
-${name}
-Member ID: ${idNum}
-Vasudhaiva Kutumbakam
-🖨️ Print Card
+    // 30 Practices Dataset
+    const practices = [
+      { id: 1, cat: "Daily", icon: "🚩", score: "98%", en: "Applying Tilak", hi: "तिलक धारण", short: "Stimulates the Ajna Chakra (pineal/pituitary region), enhancing focus and cooling the forehead.", detail: "The spot between the eyebrows is a major nerve junction (Ajna Chakra). Applying sandalwood or kumkum paste cools the region, prevents energy loss, and improves concentration." },
+      { id: 2, cat: "Social", icon: "🙏", score: "95%", en: "Anjali Namaste", hi: "अंजलि नमस्कार", short: "Joins fingertips linked to pressure points of eyes, ears, and mind while preventing germ transfer.", detail: "Pressing the palms together activates acupressure points in the fingertips connected to the eyes, ears, and brain, creating calmness and hygienic greeting." },
+      { id: 3, cat: "Daily", icon: "🪔", score: "99%", en: "Lighting a Ghee Diya", hi: "दीपक ज्योति", short: "Emits soothing thermal photons and purifies indoor air when lit with pure cow ghee.", detail: "Burning pure ghee or sesame oil lamps releases negative ions and mild antiseptic vapors that reduce airborne bacteria and calm the optic nerve." },
+      { id: 4, cat: "Social", icon: "🌿", score: "96%", en: "Tulsi Worship & Care", hi: "तुलसी वंदन", short: "Releases high oxygen and volatile phytoncides that purify surrounding air and boost immunity.", detail: "Holy Basil (Ocimum tenuiflorum) emits essential oils like eugenol that repel mosquitoes and cleanse respiratory pathways." },
+      { id: 5, cat: "Yoga", icon: "🧘", score: "100%", en: "Yoga & Asanas", hi: "योग साधना", short: "Balances the neuro-endocrine system, improves spinal flexibility, and lowers cortisol.", detail: "Synchronized breath and posture stimulate the parasympathetic nervous system, improving circulation, lung volume, and mental clarity." },
+      { id: 6, cat: "Social", icon: "🐄", score: "94%", en: "Cow Care (Gau Seva)", hi: "गौ पालन", short: "Promotes oxytocin release, sustainable organic farming, and ecological harmony.", detail: "Interacting with gentle animals reduces blood pressure and stress, while indigenous cow dung and urine enrich soil microbes naturally." },
+      { id: 7, cat: "Yoga", icon: "🕉️", score: "98%", en: "Meditation (Dhyana)", hi: "ध्यान साधना", short: "Increases alpha/theta brainwaves, reduces anxiety, and thickens prefrontal grey matter.", detail: "Regular meditation lowers amygdala reactivity and enhances memory, emotional regulation, and neuroplasticity." },
+      { id: 8, cat: "Health", icon: "⏳", score: "97%", en: "Fasting (Upvaas)", hi: "उपवास विज्ञान", short: "Triggers cellular autophagy, rests the digestive tract, and improves insulin sensitivity.", detail: "Periodic fasting gives the gastrointestinal system rest and activates autophagy—the body's natural cellular cleanup and repair mechanism." },
+      { id: 9, cat: "Yoga", icon: "📿", score: "96%", en: "Mantra Chanting", hi: "मंत्र जप", short: "Creates rhythmic vocal vibrations that slow breathing and stimulate the vagus nerve.", detail: "Chanting Sanskrit syllables like 'Om' regulates respiration to ~6 breaths per minute, optimizing heart rate variability and mental calm." },
+      { id: 10, cat: "Daily", icon: "🌅", score: "93%", en: "Surya Arghya (Water Offering)", hi: "सूर्य अर्घ्य", short: "Refracts early morning sunlight through water onto the eyes, boosting Vitamin D and circadian rhythm.", detail: "Looking at morning sunlight filtered through falling water splits light into therapeutic spectrum rays safe for early morning eyes." },
+      { id: 11, cat: "Health", icon: "🏺", score: "99%", en: "Copper Vessel Water", hi: "ताम्र जल", short: "Oligodynamic effect destroys harmful waterborne bacteria and balances body pH.", detail: "Storing water overnight in copper allows trace copper ions to neutralize microbes like E. coli while supporting enzymatic functions." },
+      { id: 12, cat: "Yoga", icon: "☀️", score: "100%", en: "Surya Namaskar", hi: "सूर्य नमस्कार", short: "12 dynamic postures that stretch all major muscle groups and synchronize circadian hormones.", detail: "Combines aerobic movement, spinal flexion/extension, and breath control while exposing the skin to morning Vitamin D." },
+      { id: 13, cat: "Daily", icon: "🐚", score: "95%", en: "Blowing Conch (Shankh)", hi: "शंख वादन", short: "Strengthens diaphragm and lung capacity while producing antibacterial acoustic frequencies.", detail: "Blowing a shankh exercises respiratory muscles and creates high-decibel vibrations that clear stagnant air." },
+      { id: 14, cat: "Health", icon: "🍽️", score: "92%", en: "Sitting on Floor to Eat", hi: "भूमि भोजन", short: "Sukhasana posture improves pelvic blood flow and stimulates digestive secretions via vagus nerve.", detail: "Bending forward to eat and sitting upright naturally massages abdominal organs and prevents overeating." },
+      { id: 15, cat: "Daily", icon: "🧵", score: "91%", en: "Keeping a Shikha", hi: "शिखा बंधन", short: "Protects the crown nexus (Brahmarandhra) where major cranial nerves converge.", detail: "Located at the posterior fontanelle vertex, the tuft protects the sensitive pineal/pituitary energy center from temperature extremes." },
+      { id: 16, cat: "Daily", icon: "🔥", score: "98%", en: "Agnihotra / Havan", hi: "हवन यज्ञ", short: "Medicinal herbal smoke reduces airborne pathogens and purifies indoor micro-environments.", detail: "Burning dried cow dung, ghee, and herbs like mango wood and camphor releases aldehydes and aromatic oils that lower bacterial counts." },
+      { id: 17, cat: "Yoga", icon: "🙇", score: "94%", en: "Touching Elders' Feet", hi: "चरण स्पर्श", short: "Stretches the spine and completes a positive neural-bioelectric circuit of humility.", detail: "Bending forward increases blood circulation to the upper body while fostering gratitude and emotional bonding." },
+      { id: 18, cat: "Health", icon: "🧎", score: "96%", en: "Vajrasana After Meals", hi: "वज्रासन", short: "Redirects blood flow from the legs toward the stomach, accelerating healthy digestion.", detail: "The only yoga asana recommended immediately after eating; it relieves acidity, gas, and sluggish digestion." },
+      { id: 19, cat: "Social", icon: "🍃", score: "93%", en: "Mango Leaf Toran", hi: "आम्रपत्र तोरण", short: "Fresh mango leaves continue absorbing carbon dioxide and releasing oxygen at doorways.", detail: "Mango leaves possess natural antibacterial properties and help keep crowded home entrances fresh." },
+      { id: 20, cat: "Health", icon: "👣", score: "97%", en: "Walking Barefoot on Grass", hi: "चरण भ्रमण", short: "Grounding (Earthing) transfers free electrons from Earth to neutralize free radicals.", detail: "Direct contact with soil/grass balances bio-electrical charge, lowers inflammation, and improves sleep quality." },
+      { id: 21, cat: "Health", icon: "💧", score: "90%", en: "Sprinkling Water Around Plate", hi: "चित्राहूति जल", short: "Traps fine floor dust particles and prevents insects from crawling onto food.", detail: "A traditional hygiene barrier used when dining on floors to settle airborne dust before meals." },
+      { id: 22, cat: "Daily", icon: "🔔", score: "99%", en: "Ringing Temple Bells", hi: "घंटानाद", short: "Produces a 7-second harmonic echo that synchronizes left and right brain hemispheres.", detail: "Crafted from specific alloys (cadmium, lead, copper, zinc, nickel), temple bells create a sharp acoustic resonance that clears mental clutter." },
+      { id: 23, cat: "Health", icon: "🥣", score: "94%", en: "Eating in Kansa (Bronze)", hi: "कांस्य भोजन", short: "Alkalizes food, reduces acidity, and supports gut microbiome balance.", detail: "Kansa (copper + tin alloy) reacts beneficially with food acids and is praised in Ayurveda for enhancing immunity." },
+      { id: 24, cat: "Daily", icon: "🌄", score: "98%", en: "Brahma Muhurta Waking", hi: "ब्राह्ममुहूर्त जागरण", short: "Waking ~96 mins before sunrise leverages pure nascent oxygen and quiet surroundings for peak focus.", detail: "Cortisol and melatonin rhythms naturally transition before dawn, making it ideal for study, yoga, and planning." },
+      { id: 25, cat: "Health", icon: "🧂", score: "100%", en: "Turmeric with Black Pepper", hi: "हरिद्रा योग", short: "Piperine in black pepper increases curcumin absorption in the bloodstream by up to 2000%.", detail: "A classic Ayurvedic synergy that transforms turmeric into a potent anti-inflammatory and antioxidant compound." },
+      { id: 26, cat: "Social", icon: "🌳", score: "97%", en: "Peepal Tree Pradakshina", hi: "पीपल प्रदक्षिणा", short: "Peepal performs specialized photosynthesis (CAM pathway), releasing oxygen even at night.", detail: "Walking around Peepal trees in the morning exposes the body to rich oxygen and calming natural shade." },
+      { id: 27, cat: "Health", icon: "🌺", score: "92%", en: "Natural Henna (Mehendi)", hi: "मेहंदी हस्तलेपन", short: "Cools peripheral nerve endings in hands and feet, relieving stress and headaches.", detail: "Lawsonia inermis acts as a natural thermoregulator during warm seasons and festive occasions." },
+      { id: 28, cat: "Health", icon: "🛌", score: "95%", en: "Sleeping Head South", hi: "दक्षिण शयन", short: "Aligns human body polarity with Earth's geomagnetic field to prevent disturbed sleep.", detail: "Avoids magnetic repulsion between Earth's North pole and the human head, supporting steady blood pressure during rest." },
+      { id: 29, cat: "Yoga", icon: "📿", score: "96%", en: "Wearing Rudraksha", hi: "रुद्राक्ष विज्ञान", short: "Exhibits dielectric and electromagnetic properties that stabilize heart rate and blood pressure.", detail: "Botanical Elaeocarpus ganitrus seeds act as natural bio-capacitors against excess bio-electrical stress." },
+      { id: 30, cat: "Health", icon: "🌱", score: "94%", en: "Swallowing Tulsi Whole", hi: "तुलसी पत्र नियम", short: "Prevents trace mercury/iron compounds in Tulsi leaves from reacting with tooth enamel.", detail: "Chewing raw Tulsi daily can mildly erode enamel over years; swallowing whole with water preserves teeth while delivering full herbal benefits." }
+    ];
 
-`;
-}
-init();
-</BODY>
-  </HTML>
-  
+    const quizQuestions = [
+      { q: "Why does black pepper boost the effect of turmeric?", opts: ["Piperine increases curcumin absorption by 2000%", "It adds extra sugar", "It cools down water", "It changes turmeric color"], ans: 0 },
+      { q: "How long does the harmonic echo of a traditional temple bell last?", opts: ["1 second", "7 seconds", "30 seconds", "1 minute"], ans: 1 },
+      { q: "Which yoga posture is recommended right after a meal to aid digestion?", opts: ["Sirsasana", "Vajrasana", "Chakrasana", "Dhanurasana"], ans: 1 },
+      { q: "Why should Tulsi leaves be swallowed whole rather than chewed?", opts: ["They are too bitter", "To protect tooth enamel from trace compounds", "They dissolve in air", "No reason"], ans: 1 }
+    ];
 
+    let currentLang = 'en';
+    let currentCat = 'All';
+    let bookmarks = JSON.parse(localStorage.getItem('ssc_bookmarks') || '[]');
+    let selectedRoutine = JSON.parse(localStorage.getItem('ssc_routine') || '[1, 2, 12]');
+    let quizIndex = 0;
+    let quizScore = 0;
+    let pranayamaInterval = null;
+
+    // Navigation Tabs
+    document.getElementById('navTabs').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('nav-btn')) return;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      const tab = e.target.dataset.tab;
+      document.querySelectorAll('.section-panel').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+    });
+
+    // Language Switcher
+    document.getElementById('langButtons').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('lang-btn')) return;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentLang = e.target.dataset.lang;
+      applyLanguage();
+      renderPractices();
+    });
+
+    function applyLanguage() {
+      const t = uiTranslations[currentLang] || uiTranslations.en;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('tabPractices').textContent = t.tabPractices;
+      document.getElementById('tabQuiz').textContent = t.tabQuiz;
+      document.getElementById('tabRoutine').textContent = t.tabRoutine;
+      document.getElementById('tabKids').textContent = t.tabKids;
+      document.getElementById('tabAyurveda').textContent = t.tabAyurveda;
+      document.getElementById('tabPranayama').textContent = t.tabPranayama;
+      document.getElementById('tabJoin').textContent = t.tabJoin;
+    }
+
+    // Category Filter & Search
+    document.getElementById('categoryFilters').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentCat = e.target.dataset.cat;
+      renderPractices();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderPractices);
+
+    // Render 30 Practices
+    function renderPractices() {
+      const t = uiTranslations[currentLang] || uiTranslations.en;
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('practicesGrid');
+
+      const filtered = practices.filter(p => {
+        const matchCat = currentCat === 'All' ? true : (currentCat === 'Bookmarks' ? bookmarks.includes(p.id) : p.cat === currentCat);
+        const matchQuery = p.en.toLowerCase().includes(query) || p.hi.includes(query) || p.short.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="box-card" style="grid-column:1/-1; text-align:center;">No matching practices found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isSaved = bookmarks.includes(p.id);
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="badge">${p.score} Verified • ${p.cat}</span>
+              <button class="bookmark-btn" onclick="toggleBookmark(${p.id})" title="Bookmark">${isSaved ? '★' : '☆'}</button>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">${p.icon}</div>
+              <h3>${p.id}. ${p.en}</h3>
+              <div class="card-sub">${p.hi}</div>
+              <p class="card-desc">${p.short}</p>
+              <div class="card-actions">
+                <button class="btn-audio" onclick="speakText('${p.en.replace(/'/g, "\\'")}. ${p.short.replace(/'/g, "\\'")}')">${t.listen}</button>
+                <button class="btn-more" onclick="openModal(${p.id})">${t.knowMore}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleBookmark(id) {
+      if (bookmarks.includes(id)) {
+        bookmarks = bookmarks.filter(b => b !== id);
+      } else {
+        bookmarks.push(id);
+      }
+      localStorage.setItem('ssc_bookmarks', JSON.stringify(bookmarks));
+      renderPractices();
+    }
+
+    // Text-to-Speech Audio
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert("Audio narration is not supported in this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langVoiceMap[currentLang] || 'en-IN';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Modal
+    function openModal(id) {
+      const p = practices.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modalTitle').textContent = `${p.icon} ${p.en}`;
+      document.getElementById('modalNative').textContent = `${p.hi} • ${p.score} Scientific Alignment`;
+      document.getElementById('modalScience').textContent = p.detail;
+      document.getElementById('modalAudioBtn').onclick = () => speakText(p.detail);
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    // Render Quiz & Certificate
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (quizIndex >= quizQuestions.length) {
+        container.innerHTML = `
+          <div style="text-align:center;">
+            <h3>🎉 Quiz Completed! Your Score: ${quizScore} / ${quizQuestions.length}</h3>
+            <p style="margin:10px 0;">Enter your name below to generate your Sanatan Science Explorer Certificate:</p>
+            <input type="text" id="certNameInput" placeholder="Your Full Name" />
+            <br />
+            <button class="btn-more" style="max-width:220px; margin-top:8px;" onclick="showCertificate()">Generate Certificate</button>
+            <button class="btn-audio" onclick="resetQuiz()">🔄 Retake Quiz</button>
+            <div id="certOutput"></div>
+          </div>
+        `;
+        return;
+      }
+
+      const qObj = quizQuestions[quizIndex];
+      container.innerHTML = `
+        <div style="font-weight:700; color:#b45309; margin-bottom:8px;">Question ${quizIndex + 1} of ${quizQuestions.length}</div>
+        <h3 style="margin-bottom:14px;">${qObj.q}</h3>
+        ${qObj.opts.map((opt, idx) => `<button class="quiz-option" onclick="answerQuiz(${idx}, this)">${opt}</button>`).join('')}
+      `;
+    }
+
+    function answerQuiz(idx, btn) {
+      const correctIdx = quizQuestions[quizIndex].ans;
+      document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+      if (idx === correctIdx) {
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.quiz-option')[correctIdx].classList.add('correct');
+      }
+      setTimeout(() => {
+        quizIndex++;
+        renderQuiz();
+      }, 900);
+    }
+
+    function resetQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    function showCertificate() {
+      const name = document.getElementById('certNameInput').value.trim() || "Sanatan Explorer";
+      const date = new Date().toLocaleDateString('en-IN');
+      document.getElementById('certOutput').innerHTML = `
+        <div class="cert-preview">
+          <div style="font-size:2rem;">ॐ</div>
+          <h2 style="color:#9a3412;">CERTIFICATE OF HERITAGE WISDOM</h2>
+          <p style="margin:10px 0;">This certifies that</p>
+          <h1 style="color:#7c2d12; text-decoration:underline;">${name}</h1>
+          <p style="margin:10px 0;">has successfully completed the <strong>Sanatan Science Club</strong> assessment with a score of <strong>${quizScore}/${quizQuestions.length}</strong>.</p>
+          <p style="font-size:0.85rem; color:#4b5563;">Issued on: ${date} • Sanatan Science Club</p>
+          <button class="btn-more" style="max-width:180px; margin-top:12px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>
+      `;
+    }
+
+    // Daily Routine Planner
+    function renderRoutine() {
+      const list = document.getElementById('routineList');
+      list.innerHTML = practices.slice(0, 12).map(p => {
+        const checked = selectedRoutine.includes(p.id);
+        return `
+          <div class="card" style="padding:14px;">
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700;">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRoutine(${p.id})" />
+              <span>${p.icon} ${p.en} (${p.hi})</span>
+            </label>
+            <p style="font-size:0.85rem; color:#4b5563; margin-top:6px;">${p.short}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleRoutine(id) {
+      if (selectedRoutine.includes(id)) {
+        selectedRoutine = selectedRoutine.filter(r => r !== id);
+      } else {
+        selectedRoutine.push(id);
+      }
+      localStorage.setItem('ssc_routine', JSON.stringify(selectedRoutine));
+    }
+
+    function downloadRoutine() {
+      const items = practices.filter(p => selectedRoutine.includes(p.id));
+      let text = "SANATAN SCIENCE CLUB - MY DAILY ROUTINE\n========================================\n\n";
+      items.forEach((item, i) => {
+        text += `${i + 1}. ${item.en} (${item.hi})\n   Science: ${item.short}\n\n`;
+      });
+      const blob = new Blob([text], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Sanatan_Daily_Routine.txt';
+      a.click();
+    }
+
+    // Kids, Festivals & Ayurveda Render (Clean & Bug-Free)
+    function renderExtras() {
+      const fests = [
+        { icon: '🪔', name: 'Diwali (Ghee Lamps)', sci: 'Post-monsoon insects are eliminated by lighting oil/ghee lamps and lime-washing homes.' },
+        { icon: '🎨', name: 'Holi (Natural Colors)', sci: 'Spring season change triggers viral lethargy; herbal powders (turmeric, neem, palash) cleanse skin.' },
+        { icon: '🪁', name: 'Makar Sankranti (Kite Flying)', sci: 'Exposes the body to winter morning sunlight for essential Vitamin D alongside sesame-jaggery warmth.' }
+      ];
+
+      document.getElementById('festivalsGrid').innerHTML = fests.map(f => `
+        <div class="card">
+          <div class="card-top"><span class="badge">Festival Science</span></div>
+          <div class="card-body">
+            <div class="card-icon">${f.icon}</div>
+            <h3>${f.name}</h3>
+            <p class="card-desc">${f.sci}</p>
+            <button class="btn-audio" onclick="speakText('${f.name}. ${f.sci}')">🔊 Listen</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Junior Quiz Area (Fixed Template Literal)
+      document.getElementById('juniorQuizArea').innerHTML = `
+        <h3 style="color:#9a3412; margin-bottom:8px;">🦄 Kids Junior Science Quiz</h3>
+        <p style="font-weight:700; margin-bottom:12px;">Kids Question: Which plant gives lots of oxygen and is worshipped in Indian courtyards?</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="quiz-option" style="max-width:220px;" onclick="checkJuniorAnswer(this, true)">🌿 Tulsi (Holy Basil)</button>
+          <button class="quiz-option" style="max-width:220px;" onclick="checkJuniorAnswer(this, false)">🌵 Cactus</button>
+          <button class="quiz-option" style="max-width:220px;" onclick="checkJuniorAnswer(this, false)">🍄 Mushroom</button>
+        </div>
+        <p id="juniorFeedback" style="margin-top:10px; font-weight:700;"></p>
+      `;
+
+      // Ayurveda & Rishis
+      const ayurvedaItems = [
+        { icon: '🔭', title: 'Acharya Aryabhata (476 CE)', desc: 'Calculated Pi (3.1416), explained solar/lunar eclipses scientifically, and earth rotation.' },
+        { icon: '🩺', title: 'Maharishi Sushruta', desc: 'Father of Surgery; documented 300+ surgical procedures and 120+ instruments in Sushruta Samhita.' },
+        { icon: '🌿', title: 'Maharishi Charaka', desc: 'Pioneer of Ayurveda (Charaka Samhita), emphasizing digestion (Agni), immunity, and Ritucharya.' },
+        { icon: '🌦️', title: 'Ritucharya (Seasonal Diet)', desc: 'Aligns diet with 6 Indian seasons—cooling foods in Grishma (summer) and warming spices in Hemanta (winter).' }
+      ];
+
+      document.getElementById('ayurvedaGrid').innerHTML = ayurvedaItems.map(a => `
+        <div class="card">
+          <div class="card-top"><span class="badge">Ancient Science</span></div>
+          <div class="card-body">
+            <div class="card-icon">${a.icon}</div>
+            <h3>${a.title}</h3>
+            <p class="card-desc">${a.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkJuniorAnswer(btn, isCorrect) {
+      const fb = document.getElementById('juniorFeedback');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        fb.style.color = '#15803d';
+        fb.textContent = '🎉 Correct! Tulsi purifies air and releases life-giving oxygen.';
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Try again! Think about the sacred plant grown in Indian homes.';
+      }
+    }
+
+    // Pranayama Timer
+    function startPranayama() {
+      stopPranayama();
+      const circle = document.getElementById('breathCircle');
+      const inst = document.getElementById('breathInstruction');
+      let step = 0;
+      const phases = [
+        { text: 'Inhale (4s)', msg: 'Breathe in slowly through your nose...', expand: true },
+        { text: 'Hold (4s)', msg: 'Hold your breath gently...', expand: true },
+        { text: 'Exhale (4s)', msg: 'Exhale slowly and relax...', expand: false }
+      ];
+
+      function runPhase() {
+        const p = phases[step % 3];
+        circle.textContent = p.text;
+        inst.textContent = p.msg;
+        circle.classList.toggle('expand', p.expand);
+        step++;
+      }
+
+      runPhase();
+      pranayamaInterval = setInterval(runPhase, 4000);
+    }
+
+    function stopPranayama() {
+      clearInterval(pranayamaInterval);
+      const circle = document.getElementById('breathCircle');
+      circle.classList.remove('expand');
+      circle.textContent = 'Ready';
+      document.getElementById('breathInstruction').textContent = 'Click Start to begin guided breathing';
+    }
+
+    // Membership Card Generator
+    function generateMemberCard() {
+      const name = document.getElementById('memberNameInput').value.trim() || "Member";
+      const city = document.getElementById('memberCityInput').value.trim() || "India";
+      const memberId = "SSC-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('memberCardOutput').innerHTML = `
+        <div class="member-card">
+          <div style="font-size:1.5rem; margin-bottom:4px;">ॐ SANATAN SCIENCE CLUB</div>
+          <div style="font-size:0.8rem; color:#fde68a; margin-bottom:14px;">OFFICIAL HERITAGE AMBASSADOR</div>
+          <h2 style="margin-bottom:4px;">${name}</h2>
+          <p style="font-size:0.95rem; color:#ffedd5;">📍 ${city}</p>
+          <p style="margin-top:12px; font-family:monospace; background:rgba(0,0,0,0.25); padding:6px; border-radius:8px;">ID: ${memberId}</p>
+        </div>
+        <button class="btn-audio" style="margin-top:12px;" onclick="window.print()">🖨️ Print / Save Card</button>
+      `;
+    }
+
+    // Initialize All
+    renderPractices();
+    renderQuiz();
+    renderRoutine();
+    renderExtras();
+  </script>
+</body>
+</html>
